@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Apothecary Syndicate — New Verbena, 1928</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- FULL-VIEWPORT 3D 1928 NEW VERBENA CITY STAGE -->
+  <div class="city-stage" id="cityStage">
+    <canvas id="city3dCanvas"></canvas>
+    <!-- Projected 1928 Brass District Plaques & Godfather Medallions -->
+    <div id="mapLabelsLayer" class="map-labels-layer"></div>
+    <!-- Floating 3D-Projected Action Toasts -->
+    <div id="mapFxHtmlLayer" class="map-fx-html-layer"></div>
+    <!-- 3D Map Tactical Overlay Filter Bar -->
+    <div class="map-overlay-bar" id="mapOverlayBar">
+      <button class="ov-btn active" data-overlay="standard" title="Chế độ xem thành phố chuẩn">🏙️ Chuẩn</button>
+      <button class="ov-btn" data-overlay="turf" title="Tô viền lãnh thổ 3D theo màu gia tộc">🏴 Địa bàn</button>
+      <button class="ov-btn" data-overlay="trade" title="Xanh: Mua rẻ · Vàng: Bán đắt">💰 Cơ hội</button>
+      <button class="ov-btn" data-overlay="threat" title="Đỏ: FBI Untouchables · Xanh dương: Cảnh sát · Cam: Bẫy">🚨 Rủi ro</button>
+    </div>
+
+    <!-- Floating Secret Syndicate Contract Card -->
+    <div class="contract-floating hidden" id="contractFloatingCard">
+      <div class="cf-head">📩 HỢP ĐỒNG MẬT</div>
+      <div class="cf-title" id="contractTitle">—</div>
+      <div class="cf-desc" id="contractDesc">—</div>
+      <button class="btn-mini buy" id="btnClaimContract" style="width:100%;margin-top:6px" disabled>Hạn: T4</button>
+    </div>
+
+    <!-- Subtle Camera Hint -->
+    <div class="camera-hint">🖱️ Kéo trái: Lia bản đồ · Kéo phải / Q-E: Xoay 3D · Cuộn: Zoom</div>
+  </div>
+
+  <!-- FLOATING TOP HUD BAR (FIRST-PERSON MAFIA BOSS) -->
+  <header class="hud-topbar">
+    <div class="hud-don-block">
+      <div class="don-avatar-frame" id="hudDonPortrait"></div>
+      <div class="hud-don-meta">
+        <div class="hud-don-name-row">
+          <span class="hud-don-name" id="activePlayerDisplay">—</span>
+          <span class="ally-pill hidden" id="allyStatusPill"></span>
+        </div>
+        <div class="hud-don-sub">
+          <span id="roundDisplay">T1/1928 (1/60)</span>
+          <span class="dot">·</span>
+          <span id="hudPowerSummary">⚔️2 🛡️2 🧠1</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-metrics">
+      <div class="hud-metric clean" title="Tiền Sạch (tính điểm chiến thắng)">
+        <span class="hm-lbl">TIỀN SẠCH</span>
+        <span class="hm-val" id="hudCleanCash">$0</span>
+      </div>
+      <div class="hud-metric dirty" title="Tiền Bẩn (vốn buôn, tuyển quân, thao túng)">
+        <span class="hm-lbl">TIỀN BẨN</span>
+        <span class="hm-val" id="hudDirtyCash">$250</span>
+      </div>
+      <div class="hud-metric soldiers" title="Quân số Đàn Em băng đảng (dùng cho Chiến Tranh Băng Đảng)">
+        <span class="hm-lbl">🔫 ĐÀN EM</span>
+        <span class="hm-val" id="hudSoldiersVal">12</span>
+      </div>
+      <div class="hud-metric heat" title="Độ Căng Thẳng (Raid cuối tháng khi Heat ≥ 5)">
+        <span class="hm-lbl">🔥 HEAT</span>
+        <span class="hm-val" id="hudHeatVal">0/10</span>
+      </div>
+      <div class="hud-metric ap" title="Điểm Hành Động còn lại trong tháng">
+        <span class="hm-lbl">HÀNH ĐỘNG</span>
+        <div class="ap-pips" id="apPips">
+          <span class="pip active"></span>
+          <span class="pip active"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-right-controls">
+      <button class="btn btn-gold" id="btnEndTurn">Kết thúc lượt →</button>
+      <button class="btn btn-ghost icon-only" id="btnRules" title="Luật chơi">📜</button>
+      <button class="btn btn-outline icon-only" id="btnNewGame" title="Ván mới">🎲</button>
+    </div>
+  </header>
+
+  <!-- LEFT COLLAPSIBLE VERTICAL NAVIGATION RAIL -->
+  <nav class="side-rail" id="sideRail">
+    <button class="rail-btn" data-drawer="market" title="Chợ Đen & Soi Giá 12 Quận">
+      <span class="r-ico">🏪</span>
+      <span class="r-lbl">Chợ Đen</span>
+    </button>
+    <button class="rail-btn" data-drawer="office" title="Văn Phòng Bố Già (Tài chính, Hiệu thuốc, Rửa tiền)">
+      <span class="r-ico">💼</span>
+      <span class="r-lbl">Văn Phòng</span>
+    </button>
+    <button class="rail-btn" data-drawer="crew" title="Chiêu Mộ & Quản Lý Tướng Lĩnh">
+      <span class="r-ico">🎖️</span>
+      <span class="r-lbl">Tướng Lĩnh</span>
+      <span class="rail-badge hidden" id="badgeCrew">0</span>
+    </button>
+    <button class="rail-btn" data-drawer="intel" title="Tình Báo Đối Thủ, Liên Minh, Cướp Hàng & Phục Kích">
+      <span class="r-ico">🎯</span>
+      <span class="r-lbl">Tác Chiến</span>
+      <span class="rail-badge danger hidden" id="badgeCombat">!</span>
+    </button>
+    <button class="rail-btn" data-drawer="news" title="Chính Trường, Thao Túng Chính Trị & Báo Chí">
+      <span class="r-ico">🏛️</span>
+      <span class="r-lbl">Chính Trị</span>
+    </button>
+    <button class="rail-btn" data-drawer="log" title="Nhật Ký Thế Giới Ngầm">
+      <span class="r-ico">📜</span>
+      <span class="r-lbl">Nhật Ký</span>
+    </button>
+  </nav>
+
+  <!-- SLIDE-OUT COLLAPSIBLE DRAWER CONTAINER -->
+  <aside class="drawer-shell closed" id="drawerShell">
+    <div class="drawer-header">
+      <h2 id="drawerTitle">MENU</h2>
+      <button class="btn btn-ghost btn-close-drawer" id="btnCloseDrawer" title="Đóng menu (ESC)">✕ Đóng</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- DRAWER 1: BLACK MARKET & 6-DISTRICT MATRIX -->
+      <div class="drawer-pane hidden" id="pane-market">
+        <div class="pane-toolbar">
+          <div>
+            <h3 id="marketDistrictName" class="gold-text">—</h3>
+            <p class="panel-sub" id="marketDistrictPerk"></p>
+          </div>
+          <div class="market-view-tabs">
+            <button class="tab-btn active" id="tabDistrictView">🏪 Quận</button>
+            <button class="tab-btn" id="tabMatrixView">📊 12 Quận</button>
+          </div>
+        </div>
+
+        <div id="districtMarketView">
+          <div class="inspect-banner hidden" id="inspectBanner">
+            <span id="inspectBannerText">👁 Đang soi giá từ xa</span>
+            <div class="inspect-banner-actions">
+              <button class="btn btn-gold" id="btnMoveToInspected">🚗 Đến đây (1 AP)</button>
+              <button class="btn btn-ghost" id="btnBackToCurrent">↩ Quận nhà</button>
+            </div>
+          </div>
+
+          <div class="market-session-row">
+            <div class="market-session-badge" id="tradeSessionBadge">Phiên giao dịch: 1 AP</div>
+            <div class="trade-controls">
+              <button class="btn btn-gold" id="btnStartTrade">💼 Mở Phiên (1 AP)</button>
+              <button class="btn btn-emerald hidden" id="btnEndTrade">✔ Đóng Phiên</button>
+            </div>
+          </div>
+
+          <div class="matrix-scroll">
+            <table class="market-table">
+              <thead>
+                <tr>
+                  <th>Hàng</th>
+                  <th>Giá (M/B)</th>
+                  <th>Kho</th>
+                  <th>Xe</th>
+                  <th class="right">Đặt lệnh</th>
+                </tr>
+              </thead>
+              <tbody id="marketBody"></tbody>
+            </table>
+          </div>
+
+          <div class="market-footer">
+            <div class="cargo-summary">
+              Xe hàng: <strong id="cargoDisplay">0 / 10</strong>
+              <button class="btn-mini upgrade-btn" id="btnUpgradeCargo">🚚 +5 ô ($120)</button>
+            </div>
+            <span id="drugstoreBonusNote" class="muted" style="font-size:0.74rem">—</span>
+          </div>
+        </div>
+
+        <div id="matrixMarketView" class="hidden">
+          <p class="matrix-legend">
+            <span class="cell-best-buy-tag">Xanh: Rẻ nhất</span> ·
+            <span class="cell-best-sell-tag">Vàng: Cao nhất</span> ·
+            <code>✚</code> Tiệm nhà · <code>🚓</code> Tuần tra · <code>🎯</code> Bẫy của bạn.
+          </p>
+          <div class="matrix-scroll">
+            <table class="market-table matrix-table">
+              <thead>
+                <tr id="matrixHeadRow"><th>Quận</th></tr>
+              </thead>
+              <tbody id="matrixBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- DRAWER 2: DON'S OFFICE (FINANCE, STATS, OPERATIONS) -->
+      <div class="drawer-pane hidden" id="pane-office">
+        <div class="office-don-banner">
+          <div class="don-portrait-box" id="officeDonPortrait"></div>
+          <div>
+            <div class="office-title" id="officeDonName">—</div>
+            <div class="office-sub" id="officeScoreLine">Điểm thống trị: $0</div>
+            <div class="trait-badge" id="officeTraitBadge">—</div>
+          </div>
+        </div>
+
+        <div class="money-grid">
+          <div class="money-card clean">
+            <span class="m-label">TIỀN SẠCH</span>
+            <span class="m-val" id="cleanCashVal">$0</span>
+          </div>
+          <div class="money-card dirty">
+            <span class="m-label">TIỀN BẨN</span>
+            <span class="m-val" id="dirtyCashVal">$250</span>
+          </div>
+        </div>
+
+        <div class="power-grid">
+          <div class="power-stat atk"><span class="p-lbl">⚔️ CÔNG</span><span class="p-val" id="statAtk">2</span></div>
+          <div class="power-stat def"><span class="p-lbl">🛡️ THỦ</span><span class="p-val" id="statDef">2</span></div>
+          <div class="power-stat int"><span class="p-lbl">🧠 MƯU</span><span class="p-val" id="statInt">1</span></div>
+          <div class="power-stat pwr"><span class="p-lbl">👑 UY THẾ</span><span class="p-val" id="statPower">5</span></div>
+        </div>
+
+        <div class="debt-bar">
+          <div>
+            <span class="debt-label">🦈 NỢ ĐEN (20%/TH):</span>
+            <strong id="debtVal" class="debt-amount">$0</strong>
+          </div>
+          <div class="debt-actions">
+            <button class="btn-mini" id="btnBorrow">Vay $150</button>
+            <button class="btn-mini sell" id="btnRepay" disabled>Trả nợ</button>
+          </div>
+        </div>
+
+        <div class="heat-box">
+          <div class="heat-header">
+            <span>🔥 HEAT: <strong id="heatVal">0 / 10</strong></span>
+            <span class="raid-chance" id="raidChanceText">An toàn</span>
+          </div>
+          <div class="heat-bar-track">
+            <div class="heat-bar-fill" id="heatBarFill" style="width: 0%"></div>
+            <div class="heat-threshold"></div>
+          </div>
+        </div>
+
+        <div class="actions-grid">
+          <button class="action-btn" id="btnOpenDrugstore">
+            <span class="a-icon">🏪</span>
+            <span class="a-title">Mở Hiệu Thuốc</span>
+            <span class="a-cost" id="drugstoreCostLabel">1 AP · $150</span>
+          </button>
+          <button class="action-btn" id="btnLaunder">
+            <span class="a-icon">🏦</span>
+            <span class="a-title">Rửa Tiền</span>
+            <span class="a-cost" id="launderCostLabel">1 AP · $200</span>
+          </button>
+          <button class="action-btn" id="btnBribe">
+            <span class="a-icon">🕵️</span>
+            <span class="a-title">Hối Lộ Cảnh Sát</span>
+            <span class="a-cost" id="bribeCostLabel">1 AP · $50</span>
+          </button>
+          <button class="action-btn danger-action" id="btnSetAmbush">
+            <span class="a-icon">🎯</span>
+            <span class="a-title">Đặt Phục Kích</span>
+            <span class="a-cost" id="ambushCostLabel">1 AP · $80</span>
+          </button>
+        </div>
+
+        <div class="pane-subhead" style="margin-top:12px">
+          <span>🏆 TIẾN ĐỘ 3 CON ĐƯỜNG THẮNG SỚM</span>
+        </div>
+        <div class="victory-trackers" id="victoryTrackers"></div>
+
+        <div class="pane-subhead" style="margin-top:12px">
+          <span>🏗️ NÂNG CẤP CƠ SỞ ĐỊA BÀN (3 NHÁNH)</span>
+        </div>
+        <div class="facility-grid" id="facilityGrid"></div>
+
+        <div class="pane-subhead" style="margin-top:12px">
+          <span>🚚 TUYẾN VẬN CHUYỂN NGẦM TỰ ĐỘNG (XE 3D)</span>
+        </div>
+        <div id="smugglingRoutesList"></div>
+        <div class="route-creator">
+          <select id="routeFromSel" title="Quận mua hàng"></select>
+          <span class="muted">→</span>
+          <select id="routeToSel" title="Quận bán hàng"></select>
+          <select id="routeGoodSel" title="Mặt hàng vận chuyển"></select>
+          <button class="btn-mini buy" id="btnCreateRoute">+ Lập ($150)</button>
+        </div>
+      </div>
+
+      <!-- DRAWER 3: LIEUTENANTS & GANG MANPOWER -->
+      <div class="drawer-pane hidden" id="pane-crew">
+        <div class="manpower-box">
+          <div>
+            <div class="mp-title">🔫 QUÂN SỐ ĐÀN EM: <strong id="crewSoldiersVal" class="gold-text">12 tên</strong></div>
+            <div class="mp-sub" id="crewSoldiersSub">Lương duy trì: $24/tháng · Dùng cho Chiến Tranh Băng Đảng &amp; Chiếm Quận</div>
+          </div>
+          <button class="btn btn-gold" id="btnRecruitSoldiers">+5 Đàn Em ($75)</button>
+        </div>
+
+        <div class="pane-subhead">
+          <span>Đội hình Tướng Lĩnh (<strong id="crewCountLabel">0/3</strong>)</span>
+          <span class="gold-text" id="upkeepDisplay">Lương tướng: $0/tháng</span>
+        </div>
+        <div id="lieutenantRoster" class="roster-list" style="margin-bottom:14px"></div>
+
+        <div class="pane-subhead">
+          <span>🎖️ Chiêu mộ Tướng Lĩnh mới (0 AP)</span>
+        </div>
+        <div id="recruitList" class="recruit-grid-drawer"></div>
+      </div>
+
+      <!-- DRAWER 4: RIVAL INTEL, ALLIANCES, TURF WAR & COMBAT -->
+      <div class="drawer-pane hidden" id="pane-intel">
+        <div class="combat-quick-bar">
+          <button class="btn btn-gold" id="btnHijack" style="flex:1">⚔️ Cướp Hàng (1 AP)</button>
+          <button class="btn btn-crimson" id="btnTurfWar" style="flex:1">🏴 Chiếm Quận Này (1 AP)</button>
+        </div>
+        <div id="standingsList" class="standings-list"></div>
+      </div>
+
+      <!-- DRAWER 5: POLITICS, MANIPULATION & NEWSPAPER -->
+      <div class="drawer-pane hidden" id="pane-news">
+        <div class="vintage-newspaper">
+          <div class="vn-mast">THE VERBENA CHRONICLE</div>
+          <div class="vn-date" id="newsDateDisplay">THÁNG 1, 1928</div>
+          <h3 class="vn-headline" id="headlineTitle">—</h3>
+          <p class="vn-body" id="headlineDesc"></p>
+        </div>
+
+        <div class="macro-cards" style="margin-bottom:14px">
+          <div class="macro-card">
+            <span class="macro-label">CHU KỲ KINH TẾ</span>
+            <span class="macro-val" id="macroRegime">—</span>
+          </div>
+          <div class="macro-card">
+            <span class="macro-label">ÁP LỰC LIÊN BANG</span>
+            <span class="macro-val" id="macroFederal">★☆☆☆☆</span>
+          </div>
+          <div class="macro-card">
+            <span class="macro-label">PHÍ NGÂN HÀNG WALL</span>
+            <span class="macro-val" id="macroBankFee">8%</span>
+          </div>
+          <div class="macro-card">
+            <span class="macro-label">QUẬN TUẦN TRA (+1 HEAT)</span>
+            <span class="macro-val danger-text" id="macroPatrol">—</span>
+          </div>
+        </div>
+
+        <div class="pane-subhead">
+          <span>🏛️ THAO TÚNG CHÍNH TRỊ &amp; BÁO CHÍ (1 AP)</span>
+          <span class="muted" id="politicsDiscountNote" style="font-size:0.7rem">Giá chuẩn</span>
+        </div>
+        <div class="politics-grid" id="politicsGrid">
+          <button class="action-btn" id="btnPolMayor">
+            <span class="a-icon">🎩</span>
+            <span class="a-title">Mua Chuộc Thị Trưởng</span>
+            <span class="a-cost" id="polMayorCost">$120 · Hủy Raid &amp; -1★ Liên bang</span>
+          </button>
+          <button class="action-btn" id="btnPolPress">
+            <span class="a-icon">🗞️</span>
+            <span class="a-title">Giật Dây Báo Chí</span>
+            <span class="a-cost" id="polPressCost">$100 · Bơm giá +35% 1 mặt hàng</span>
+          </button>
+          <button class="action-btn danger-action" id="btnPolPolice">
+            <span class="a-icon">🚓</span>
+            <span class="a-title">Điều Cảnh Sát Úp Địch</span>
+            <span class="a-cost" id="polPoliceCost">$110 · Tuần tra + 3 Heat lên địch</span>
+          </button>
+          <button class="action-btn" id="btnPolBank">
+            <span class="a-icon">🏛️</span>
+            <span class="a-title">Vận Động Ngân Hàng</span>
+            <span class="a-cost" id="polBankCost">$90 · Mở khóa &amp; giảm 50% phí rửa</span>
+          </button>
+          <button class="action-btn" id="btnPolAmnesty" style="grid-column: 1 / -1">
+            <span class="a-icon">⚖️</span>
+            <span class="a-title">Ân Xá Liên Bang</span>
+            <span class="a-cost" id="polAmnestyCost">$160 · Xóa 5 Heat cho bạn (và -3 Heat cho Đồng minh)</span>
+          </button>
+          <button class="action-btn election-btn" id="btnPolElection" style="grid-column: 1 / -1">
+            <span class="a-icon">🗳️</span>
+            <span class="a-title" id="polElectionTitle">Bước 1/3: Tài Trợ Tranh Cử</span>
+            <span class="a-cost" id="polElectionCost">1 AP · $350 (Thắng sớm khi đủ 3/3)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- DRAWER 6: UNDERWORLD CHRONICLE LOG -->
+      <div class="drawer-pane hidden" id="pane-log">
+        <div class="log-filters" id="logFilters" style="margin-bottom:10px">
+          <button class="filter-pill active" data-filter="all">Tất cả</button>
+          <button class="filter-pill" data-filter="combat">⚔️ Chiến sự</button>
+          <button class="filter-pill" data-filter="market">📰 Thị trường</button>
+        </div>
+        <div id="activityLog" class="activity-log drawer-log"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- FLOATING BOTTOM QUICK DOCK & NEWSPAPER TICKER -->
+  <footer class="hud-bottom-dock">
+    <div class="ticker-pill" id="tickerPill" title="Bấm để xem Báo Chí & Chỉ số Vĩ mô">
+      <span class="ticker-tag">📰 BÁO CHÍ</span>
+      <span class="ticker-text" id="tickerHeadline">Đang tải tin tức New Verbena...</span>
+    </div>
+
+    <div class="quick-district-dock">
+      <span class="qd-loc">📍 <strong id="dockDistrictName">—</strong></span>
+      <button class="btn-mini buy" id="dockBtnMarket">🏪 Chợ</button>
+      <button class="btn-mini sell" id="dockBtnMatrix">📊 12 Quận</button>
+      <button class="btn-mini" id="dockBtnTurf">🏴 Chiếm</button>
+      <button class="btn-mini betray" id="dockBtnHijack">⚔️ Cướp</button>
+      <button class="btn-mini" id="dockBtnRumor" title="Nghe mật báo / Ông trùm phát biểu">🗣️ Mật báo</button>
+    </div>
+  </footer>
+
+  <!-- DON SPEECH / DYNAMIC UNDERWORLD TACTICS CUTSCENE OVERLAY -->
+  <div class="don-speech-overlay hidden" id="donSpeechOverlay">
+    <div class="don-speech-card deco-frame">
+      <div class="speech-portrait-col">
+        <div class="speech-portrait-frame" id="speechDonPortrait"></div>
+        <div class="speech-don-tag" id="speechDonTag">DON MORETTI</div>
+      </div>
+      <div class="speech-content-col">
+        <div class="speech-eyebrow" id="speechEyebrow">🗣️ MẬT BÁO THẾ GIỚI NGẦM</div>
+        <h3 class="speech-title" id="speechTitle">—</h3>
+        <blockquote class="speech-quote" id="speechQuote">"..."</blockquote>
+        <div class="speech-meta" id="speechMeta"></div>
+        <div class="speech-choices" id="speechChoices"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POLITICAL TARGET PICKER MODAL -->
+  <div class="modal-backdrop hidden" id="politicsModal">
+    <div class="modal-card deco-frame small-modal">
+      <h3 id="politicsModalTitle">🏛️ CHỌN MỤC TIÊU THAO TÚNG</h3>
+      <p class="modal-lead" id="politicsModalDesc"></p>
+      <div id="politicsModalTargets" class="target-list"></div>
+      <button class="btn btn-ghost" id="btnCancelPolitics">Hủy bỏ</button>
+    </div>
+  </div>
+
+  <!-- SETUP MODAL -->
+  <div class="modal-backdrop" id="setupModal">
+    <div class="modal-card deco-frame">
+      <div class="modal-eyebrow">NEW VERBENA · 1928–1932</div>
+      <h2>THE APOTHECARY SYNDICATE</h2>
+      <p class="modal-lead">
+        Hóa thân thành Bố Già thực thụ: lái xe qua 12 quận sống động với đặc trưng riêng biệt, dựng đế chế hiệu thuốc bình phong, chiêu mộ tướng lĩnh, liên minh hoặc phản bội để thống trị thế giới ngầm!
+      </p>
+
+      <div class="setup-section">
+        <label class="setup-label">Chọn Bố Già hóa thân:</label>
+        <div class="don-picker-grid" id="donPickerGrid"></div>
+      </div>
+
+      <div class="setup-row-2">
+        <div class="setup-section">
+          <label class="setup-label">Số Gia tộc:</label>
+          <div class="seg-control" id="playerCountSeg">
+            <button data-count="2">2</button>
+            <button data-count="3" class="active">3</button>
+            <button data-count="4">4</button>
+          </div>
+        </div>
+        <div class="setup-section">
+          <label class="setup-label">Chiến dịch:</label>
+          <div class="seg-control" id="durationSeg">
+            <button data-rounds="12">12 Th</button>
+            <button data-rounds="30">30 Th</button>
+            <button data-rounds="60" class="active">60 Th</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="setup-section">
+        <label class="setup-label">Chế độ chơi:</label>
+        <div class="seg-control" id="gameModeSeg">
+          <button data-mode="solo" class="active">1 Người đấu Bot Mafia</button>
+          <button data-mode="hotseat">Chơi chung máy (Pass &amp; Play)</button>
+        </div>
+      </div>
+
+      <div class="setup-section">
+        <label class="setup-label">Tên Gia tộc của bạn:</label>
+        <input type="text" id="playerNameInput" class="deco-input" value="Gia tộc Moretti" maxlength="24" />
+      </div>
+
+      <button class="btn btn-gold btn-large" id="btnStartGame">🎩 Bước Vào Thế Giới Ngầm</button>
+    </div>
+  </div>
+
+  <!-- HIJACK TARGET MODAL -->
+  <div class="modal-backdrop hidden" id="hijackModal">
+    <div class="modal-card deco-frame small-modal">
+      <h3>⚔️ CƯỚP HÀNG TRỰC DIỆN (1 AP)</h3>
+      <p class="modal-lead">Đọ sức <code>ATK + 1d6</code> vs <code>DEF + 1d6</code> (+2 tiếp viện nếu có Đồng Minh cùng quận). Thắng cướp tới 50% hàng &amp; 25% tiền bẩn; thua mất $60 &amp; +2 Heat!</p>
+      <div id="hijackTargets" class="target-list"></div>
+      <button class="btn btn-ghost" id="btnCancelHijack">Hủy bỏ</button>
+    </div>
+  </div>
+
+  <!-- END OF ROUND MODAL -->
+  <div class="modal-backdrop hidden" id="roundSummaryModal">
+    <div class="modal-card deco-frame">
+      <div class="modal-eyebrow" id="summaryEyebrow">KẾT THÚC THÁNG</div>
+      <h2 id="summaryTitle">BÁO CÁO CUỐI THÁNG</h2>
+      <div id="summaryBody" class="summary-body"></div>
+      <button class="btn btn-gold btn-large" id="btnNextRound">Sang Tháng Tiếp Theo →</button>
+    </div>
+  </div>
+
+  <!-- RULEBOOK MODAL -->
+  <div class="modal-backdrop hidden" id="rulesModal">
+    <div class="modal-card deco-frame rules-modal">
+      <div class="rules-header">
+        <h2>📜 SỔ TAY BỐ GIÀ — NEW VERBENA (1928–1932)</h2>
+        <button class="btn btn-ghost" id="btnCloseRules">✕ Đóng</button>
+      </div>
+      <div class="rules-content">
+        <p><strong>Điều khiển:</strong> Bấm vào các quận trên bản đồ hoạt họa để soi giá hoặc lái xe tới. Dùng <strong>thanh menu dọc bên trái</strong> để mở/đóng các ngăn <em>Chợ Đen, Văn Phòng, Tướng Lĩnh, Tác Chiến, Báo Chí, Nhật Ký</em> (bấm <code>ESC</code> để đóng nhanh).</p>
+        <p><strong>Mục tiêu:</strong> Sau <strong>60 Tháng</strong>, Gia tộc có điểm cao nhất thắng: <code>Tiền Sạch + 50% Tiền Bẩn + $100 × Tiệm + $25 × Uy Thế − 2 × Nợ Đen</code>.</p>
+        <ul>
+          <li><strong>8 Mặt Hàng &amp; Chống Đảo Hàng:</strong> Quận thường Mua 104% / Bán 94%; Tiệm nhà Mua 92% / Bán 106%; Tiệm đồng minh Mua 96% / Bán 102%. Trượt giá ±5%/đv và chỉ giao dịch 1 chiều/quận/tháng.</li>
+          <li><strong>Chiêu Mộ 6 Tướng Lĩnh &amp; Chiến Sự:</strong> Thuê tối đa 3 tướng (0 AP, trả lương cuối tháng). Dùng <strong>Cướp Hàng (1 AP)</strong> khi cùng quận hoặc <strong>Đặt Phục Kích (1 AP)</strong> đón lõng đối thủ.</li>
+          <li><strong>Liên Minh &amp; Phản Bội:</strong> Ký Hiệp Ước 6 tháng ($50) để dùng ké tiệm, rửa tiền phí 5%, không dính bẫy nhau và tiếp viện <strong>+2 Công/Thủ</strong>. Có thể <strong>Phản bội</strong> bất cứ lúc nào (+2 Heat).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME OVER MODAL -->
+  <div class="modal-backdrop hidden" id="gameOverModal">
+    <div class="modal-card deco-frame">
+      <div class="modal-eyebrow">CHIẾN DỊCH KẾT THÚC</div>
+      <h2 id="winnerTitle">🏆 ÔNG TRÙM NEW VERBENA</h2>
+      <div id="finalLeaderboard" class="final-leaderboard"></div>
+      <button class="btn btn-gold btn-large" id="btnPlayAgain">🎩 Chơi Ván Mới</button>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/three@0.128.0/build/three.min.js"></script>
+  <script src="city3d.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
