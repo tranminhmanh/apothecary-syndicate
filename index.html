@@ -82,6 +82,7 @@
 
     <div class="hud-right-controls">
       <button class="btn btn-gold" id="btnEndTurn" data-i18n="btn_end_turn">Kết thúc lượt →</button>
+      <button class="btn btn-outline icon-only" id="btnSaveLoad" title="Lưu / Tải ván chơi (Save / Load)">💾</button>
       <button class="btn btn-outline lang-toggle-btn" id="btnLangHud" title="Switch Language (VI / EN)">🇬🇧 EN</button>
       <button class="btn btn-ghost icon-only" id="btnRules" title="Luật chơi / Rules">📜</button>
       <button class="btn btn-outline icon-only" id="btnNewGame" title="Ván mới / New Game">🎲</button>
@@ -455,6 +456,15 @@
         <button class="btn btn-outline lang-toggle-btn" id="btnLangSetup" style="padding:3px 10px;font-size:0.74rem">🇬🇧 EN</button>
       </div>
       <h2>THE APOTHECARY SYNDICATE</h2>
+
+      <div id="resumeSaveBanner" class="hidden" style="margin-bottom:12px;padding:10px 12px;background:rgba(45,82,61,0.28);border:1.5px solid #7ae5a8;border-radius:3px;display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <div style="text-align:left">
+          <div style="font-size:0.72rem;color:#7ae5a8;font-weight:700" data-i18n="save_found">💾 TÌM THẤY VÁN ĐANG CHƠI DỞ</div>
+          <div id="resumeSaveMeta" style="font-size:0.78rem;color:#f0e8da;margin-top:2px">—</div>
+        </div>
+        <button class="btn btn-emerald" id="btnResumeSaved" data-i18n="btn_resume">▶ Tiếp Tục</button>
+      </div>
+
       <p class="modal-lead" data-i18n="setup_lead">
         Hóa thân thành Bố Già thực thụ: lái xe qua 12 quận sống động với đặc trưng riêng biệt, dựng đế chế hiệu thuốc bình phong, chiêu mộ tướng lĩnh, liên minh hoặc phản bội để thống trị thế giới ngầm!
       </p>
@@ -535,6 +545,26 @@
           <li><strong>Chiêu Mộ 6 Tướng Lĩnh &amp; Chiến Sự:</strong> Thuê tối đa 3 tướng (0 AP, trả lương cuối tháng). Dùng <strong>Cướp Hàng (1 AP)</strong> khi cùng quận hoặc <strong>Đặt Phục Kích (1 AP)</strong> đón lõng đối thủ.</li>
           <li><strong>Liên Minh &amp; Phản Bội:</strong> Ký Hiệp Ước 6 tháng ($50) để dùng ké tiệm, rửa tiền phí 5%, không dính bẫy nhau và tiếp viện <strong>+2 Công/Thủ</strong>. Có thể <strong>Phản bội</strong> bất cứ lúc nào (+2 Heat).</li>
         </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAVE / LOAD MODAL -->
+  <div class="modal-backdrop hidden" id="saveModal">
+    <div class="modal-card deco-frame small-modal">
+      <h3 data-i18n="save_modal_title">💾 LƯU &amp; TẢI VÁN CHƠI</h3>
+      <p class="modal-lead" data-i18n="save_modal_desc">Game tự động lưu sau mỗi thao tác vào trình duyệt. Bạn cũng có thể lưu tay hoặc xuất file .json để chuyển máy.</p>
+      <div id="saveSlotInfo" style="padding:10px 12px;background:rgba(16,10,6,0.7);border:1px solid rgba(197,155,56,0.35);border-radius:3px;font-size:0.78rem;margin-bottom:12px;color:#cbb58d">—</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+        <button class="btn btn-gold" id="btnSaveNow" data-i18n="btn_save_now">💾 Lưu Ngay</button>
+        <button class="btn btn-emerald" id="btnLoadNow" data-i18n="btn_load_now">📂 Tải Bản Lưu</button>
+        <button class="btn btn-outline" id="btnExportSave" data-i18n="btn_export_save">⬇️ Xuất File .json</button>
+        <button class="btn btn-outline" id="btnImportSave" data-i18n="btn_import_save">⬆️ Nhập File .json</button>
+      </div>
+      <input type="file" id="importSaveInput" accept=".json,application/json" class="hidden" />
+      <div style="display:flex;justify-content:space-between;gap:8px">
+        <button class="btn btn-crimson" id="btnDeleteSave" data-i18n="btn_delete_save" style="font-size:0.76rem">🗑️ Xóa Bản Lưu</button>
+        <button class="btn btn-ghost" id="btnCloseSaveModal" data-i18n="btn_close">✕ Đóng</button>
       </div>
     </div>
   </div>

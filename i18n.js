@@ -111,6 +111,20 @@
     btn_cancel: { vi: 'Hủy bỏ', en: 'Cancel' },
     btn_play_again: { vi: '🎲 Chơi Ván Mới', en: '🎲 New Campaign' },
     btn_close_rules: { vi: 'Đã rõ, quay lại bàn cờ!', en: 'Understood, Back to City!' },
+
+    // Save / Load Modal
+    save_found: { vi: '💾 TÌM THẤY VÁN ĐANG CHƠI DỞ', en: '💾 SAVED CAMPAIGN FOUND' },
+    btn_resume: { vi: '▶ Tiếp Tục', en: '▶ Resume' },
+    save_modal_title: { vi: '💾 LƯU & TẢI VÁN CHƠI', en: '💾 SAVE & LOAD CAMPAIGN' },
+    save_modal_desc: {
+      vi: 'Game tự động lưu sau mỗi thao tác vào trình duyệt. Bạn cũng có thể lưu tay hoặc xuất file .json để chuyển máy.',
+      en: 'Your campaign auto-saves to your browser after every action. You can also save manually or export/import a .json file.',
+    },
+    btn_save_now: { vi: '💾 Lưu Ngay', en: '💾 Save Now' },
+    btn_load_now: { vi: '📂 Tải Bản Lưu', en: '📂 Load Save' },
+    btn_export_save: { vi: '⬇️ Xuất File .json', en: '⬇️ Export .json' },
+    btn_import_save: { vi: '⬆️ Nhập File .json', en: '⬆️ Import .json' },
+    btn_delete_save: { vi: '🗑️ Xóa Bản Lưu', en: '🗑️ Delete Save' },
   };
 
   function T(vi, en) {

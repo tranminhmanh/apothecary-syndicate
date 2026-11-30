@@ -2054,6 +2054,7 @@ function renderAll() {
   renderCrew(p, locked);
   renderRivalIntel(p, locked);
   renderLog();
+  if (!state.gameOver && !state.isAnimatingBot) saveGameToStorage(true);
 }
 
 function renderContractHUD(p, locked) {
@@ -2491,6 +2492,126 @@ function renderDonPicker() {
 }
 
 // =========================================================
+// SAVE / LOAD / AUTO-SAVE / JSON EXPORT-IMPORT
+// =========================================================
+const SAVE_STORAGE_KEY = 'apothecary_syndicate_save_v1';
+
+function serializeGameState(st) {
+  const clone = JSON.parse(JSON.stringify(st));
+  clone.currentHeadlineId = st.currentHeadline ? st.currentHeadline.id : null;
+  clone.headlineDeckIds = Array.isArray(st.headlineDeck) ? st.headlineDeck.map((h) => h.id) : [];
+  clone.marketRegimeId = st.marketRegime ? st.marketRegime.id : 'stable';
+  clone.isAnimatingBot = false;
+  clone.savedAt = Date.now();
+  delete clone.currentHeadline;
+  delete clone.headlineDeck;
+  delete clone.marketRegime;
+  return clone;
+}
+
+function rehydrateGameState(raw) {
+  if (!raw || !Array.isArray(raw.players) || !raw.prices) return null;
+  const st = JSON.parse(JSON.stringify(raw));
+  st.currentHeadline = HEADLINES.find((h) => h.id === raw.currentHeadlineId) || HEADLINES[0];
+  st.headlineDeck = (raw.headlineDeckIds || []).map((id) => HEADLINES.find((h) => h.id === id)).filter(Boolean);
+  if (st.headlineDeck.length === 0) st.headlineDeck = shuffle([...HEADLINES]);
+  st.marketRegime = MARKET_REGIMES.find((r) => r.id === raw.marketRegimeId) || MARKET_REGIMES[0];
+  st.isAnimatingBot = false;
+  st.districtFacilities = st.districtFacilities || {};
+  st.smugglingRoutes = st.smugglingRoutes || [];
+  st.mapOverlay = st.mapOverlay || 'standard';
+  st.currentEra = st.currentEra || getEraForRound(st.round || 1, st.maxRounds || 60);
+  return st;
+}
+
+function getSavedMeta() {
+  try {
+    const str = localStorage.getItem(SAVE_STORAGE_KEY);
+    if (!str) return null;
+    const raw = JSON.parse(str);
+    if (!raw || !Array.isArray(raw.players) || raw.players.length === 0) return null;
+    return raw;
+  } catch { return null; }
+}
+
+function saveGameToStorage(silent = false) {
+  if (!state) return;
+  try {
+    const payload = serializeGameState(state);
+    localStorage.setItem(SAVE_STORAGE_KEY, JSON.stringify(payload));
+    updateSaveUI();
+    if (!silent) {
+      const p = getActivePlayer();
+      spawnMapFx(p.districtId, T('💾 ĐÃ LƯU VÁN CHƠI!', '💾 GAME SAVED!'), '#7ae5a8');
+    }
+  } catch (e) {
+    console.warn('Auto-save failed:', e);
+  }
+}
+
+function loadGameFromRaw(raw) {
+  const restored = rehydrateGameState(raw);
+  if (!restored) {
+    alert(T('File lưu không hợp lệ hoặc bị hỏng!', 'Invalid or corrupted save file!'));
+    return false;
+  }
+  state = restored;
+  document.getElementById('setupModal').classList.add('hidden');
+  document.getElementById('saveModal').classList.add('hidden');
+  document.getElementById('gameOverModal').classList.add('hidden');
+  closeDrawer();
+  closeDonSpeech();
+  document.querySelectorAll('#mapOverlayBar button').forEach((b) => b.classList.toggle('active', b.dataset.overlay === state.mapOverlay));
+  renderAll();
+  const p = getActivePlayer();
+  spawnMapFx(p.districtId, T(`📂 ĐÃ TẢI THÁNG ${state.round}!`, `📂 LOADED MONTH ${state.round}!`), '#f2d26b');
+  return true;
+}
+
+function updateSaveUI() {
+  const saved = getSavedMeta();
+  const banner = document.getElementById('resumeSaveBanner');
+  const metaEl = document.getElementById('resumeSaveMeta');
+  const slotEl = document.getElementById('saveSlotInfo');
+  const btnLoad = document.getElementById('btnLoadNow');
+  const btnDel = document.getElementById('btnDeleteSave');
+  const btnSave = document.getElementById('btnSaveNow');
+  const btnExp = document.getElementById('btnExportSave');
+
+  if (btnSave) btnSave.disabled = !state || state.gameOver;
+  if (btnExp) btnExp.disabled = !state;
+
+  if (!saved) {
+    if (banner) banner.classList.add('hidden');
+    if (slotEl) slotEl.textContent = T('Chưa có bản lưu nào trong trình duyệt.', 'No saved campaign found in this browser.');
+    if (btnLoad) btnLoad.disabled = true;
+    if (btnDel) btnDel.disabled = true;
+    return;
+  }
+
+  const p0 = saved.players[0];
+  const dtStr = saved.savedAt ? new Date(saved.savedAt).toLocaleString() : '';
+  const summary = `${p0.name} · ${T('Tháng', 'Month')} ${saved.round}/${saved.maxRounds} · ${T('Sạch', 'Clean')} $${p0.cleanCash} · ${T('Bẩn', 'Dirty')} $${p0.dirtyCash}`;
+  if (banner) banner.classList.remove('hidden');
+  if (metaEl) metaEl.textContent = summary;
+  if (slotEl) slotEl.innerHTML = `<strong style="color:#f0e8da">${summary}</strong><br/><span class="muted">${T('Lưu lúc', 'Saved at')}: ${dtStr}</span>`;
+  if (btnLoad) btnLoad.disabled = false;
+  if (btnDel) btnDel.disabled = false;
+}
+
+function exportSaveFile() {
+  if (!state) return;
+  const payload = serializeGameState(state);
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `apothecary-syndicate-T${state.round}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// =========================================================
 // EVENT LISTENERS & INIT
 // =========================================================
 function initUI() {
@@ -2521,10 +2642,37 @@ function initUI() {
     startRound();
   });
 
-  document.getElementById('btnNewGame').addEventListener('click', () => document.getElementById('setupModal').classList.remove('hidden'));
-  document.getElementById('btnPlayAgain').addEventListener('click', () => { document.getElementById('gameOverModal').classList.add('hidden'); document.getElementById('setupModal').classList.remove('hidden'); });
+  document.getElementById('btnNewGame').addEventListener('click', () => { updateSaveUI(); document.getElementById('setupModal').classList.remove('hidden'); });
+  document.getElementById('btnPlayAgain').addEventListener('click', () => { updateSaveUI(); document.getElementById('gameOverModal').classList.add('hidden'); document.getElementById('setupModal').classList.remove('hidden'); });
   document.getElementById('btnRules').addEventListener('click', () => document.getElementById('rulesModal').classList.remove('hidden'));
   document.getElementById('btnCloseRules').addEventListener('click', () => document.getElementById('rulesModal').classList.add('hidden'));
+
+  // Save / Load modal & controls
+  document.getElementById('btnSaveLoad').addEventListener('click', () => { updateSaveUI(); document.getElementById('saveModal').classList.remove('hidden'); });
+  document.getElementById('btnCloseSaveModal').addEventListener('click', () => document.getElementById('saveModal').classList.add('hidden'));
+  document.getElementById('btnSaveNow').addEventListener('click', () => { saveGameToStorage(false); });
+  document.getElementById('btnLoadNow').addEventListener('click', () => { const s = getSavedMeta(); if (s) loadGameFromRaw(s); });
+  document.getElementById('btnResumeSaved').addEventListener('click', () => { const s = getSavedMeta(); if (s) loadGameFromRaw(s); });
+  document.getElementById('btnExportSave').addEventListener('click', exportSaveFile);
+  document.getElementById('btnImportSave').addEventListener('click', () => document.getElementById('importSaveInput').click());
+  document.getElementById('importSaveInput').addEventListener('change', (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const raw = JSON.parse(String(reader.result));
+        if (loadGameFromRaw(raw)) saveGameToStorage(true);
+      } catch { alert(T('Không đọc được file JSON!', 'Failed to read JSON file!')); }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  });
+  document.getElementById('btnDeleteSave').addEventListener('click', () => {
+    localStorage.removeItem(SAVE_STORAGE_KEY);
+    updateSaveUI();
+  });
+  updateSaveUI();
 
   document.getElementById('tabDistrictView').addEventListener('click', () => { if (state) { state.marketViewMode = 'district'; renderAll(); } });
   document.getElementById('tabMatrixView').addEventListener('click', () => { if (state) { state.marketViewMode = 'matrix'; renderAll(); } });
@@ -2574,6 +2722,7 @@ function initUI() {
   window.onLanguageChanged = () => {
     populateRouteSelects();
     renderDonPicker();
+    updateSaveUI();
     if (activeDrawer) document.getElementById('drawerTitle').textContent = getDrawerTitle(activeDrawer);
     if (state) renderAll();
   };
