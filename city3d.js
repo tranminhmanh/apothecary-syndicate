@@ -1071,7 +1071,10 @@
 
       const el = document.createElement('div');
       el.className = `plaque-3d ${isHere ? 'is-here' : ''} ${isInspected ? 'is-inspected' : ''} ${isPatrolled ? 'is-patrolled' : ''}`;
-      el.title = `${d.name} (${d.en}) — ${d.perk}`;
+      const isEn = window.I18N && window.I18N.lang === 'en';
+      const dispName = isEn ? d.en : d.name;
+      const dispPerk = isEn ? (d.perkEn || d.perk) : d.perk;
+      el.title = `${dispName} — ${dispPerk}`;
 
       const needsTaxi = !isHere && !isNeighbor && !hasFreeTaxiFn(activePlayer);
       const fac = gameState.districtFacilities?.[d.id];
@@ -1100,8 +1103,8 @@
       el.innerHTML = `
         <div class="plaque-pin"></div>
         <div class="plaque-badges">${badgesHtml}</div>
-        <div class="plaque-title">${d.name}</div>
-        <div class="plaque-prices">Rượu $${gameState.prices[d.id]?.bourbon ?? 0} · Tuyết $${gameState.prices[d.id]?.alkaloid ?? 0}${needsTaxi ? ' · 🚕' : ''}</div>
+        <div class="plaque-title">${dispName}</div>
+        <div class="plaque-prices">${isEn ? 'Bourbon' : 'Rượu'} $${gameState.prices[d.id]?.bourbon ?? 0} · ${isEn ? 'Snow' : 'Tuyết'} $${gameState.prices[d.id]?.alkaloid ?? 0}${needsTaxi ? ' · 🚕' : ''}</div>
         ${medsHtml}
       `;
 

@@ -3,134 +3,155 @@
 # 🎩 THE APOTHECARY SYNDICATE
 ### *Hiệu Thuốc Bóng Đêm · New Verbena, 1928–1932*
 
-**Game Chiến Thuật Kinh Tế & Thế Giới Ngầm 3D Thời Kỳ Cấm Rượu (Prohibition Grand Strategy)**  
-*Hóa thân thành Bố Già thực thụ giữa đại đô thị 3D 12 quận sống động — Buôn lậu chợ đen, dựng chuỗi Hiệu thuốc bình phong, thao túng chính trường và đối đầu chiến dịch FBI "Untouchables"!*
+**3D WebGL Prohibition-Era Mafia Grand Strategy & Black Market Board Game**  
+*Game Chiến Thuật Kinh Tế & Thế Giới Ngầm 3D Thời Kỳ Cấm Rượu (Song ngữ EN / VI)*
 
-[![Play Online](https://img.shields.io/badge/🎮_PLAY_ON_GITHUB_PAGES-New_Verbena_1928-c59b38?style=for-the-badge)](https://tranminhmanh.github.io/apothecary-syndicate/)
+[![Play Live](https://img.shields.io/badge/🎮_PLAY_LIVE_NOW-GitHub_Pages-c59b38?style=for-the-badge)](https://tranminhmanh.github.io/apothecary-syndicate/)
 [![Three.js](https://img.shields.io/badge/3D_Engine-Three.js_WebGL-1f2937?style=for-the-badge&logo=threedotjs)](https://threejs.org/)
-[![Zero Build](https://img.shields.io/badge/Zero_Build-Pure_HTML%2FCSS%2FJS-2d523d?style=for-the-badge)](#cách-chơi-ngay)
-[![License](https://img.shields.io/badge/License-MIT-7a1418?style=for-the-badge)](#giấy-phép)
+[![Bilingual](https://img.shields.io/badge/Language-🇬🇧_EN_%7C_🇻🇳_VI_In--Game_Switch-2d523d?style=for-the-badge)](#english)
+[![License](https://img.shields.io/badge/License-MIT-7a1418?style=for-the-badge)](#license)
+
+**[🇬🇧 Read in English](#-english)** &nbsp;|&nbsp; **[🇻🇳 Đọc bản Tiếng Việt](#-tiếng-việt)**
 
 <br />
 
-<img src="assets/screenshots/01-city-overview.png" alt="New Verbena 1928 — Toàn cảnh Đại đô thị 3D 12 Quận" width="100%" />
+<img src="assets/screenshots/01-city-overview.png" alt="New Verbena 1928 — 3D 12-District Metropolis Overview" width="100%" />
 
 </div>
 
 ---
 
-## 🥃 Bối Cảnh: Thành Phố Của Những Bóng Ma (1928–1932)
+<a id="-english"></a>
+## 🇬🇧 ENGLISH
 
-Năm **1928**, Đạo luật Cấm rượu phủ bóng đen lên đại đô thị cảng **New Verbena**. Dưới lớp vỏ bọc hào nhoáng của những **Hiệu Thuốc Bình Phong**, bốn đại gia tộc Mafia tranh giành từng con phố, từng chuyến tàu lậu cập bến và từng chiếc ghế trong Tòa Thị Chính.
+### 🥃 Welcome to New Verbena (1928–1932)
+Prohibition has gripped the coastal metropolis of **New Verbena**. Behind the respectable counters of neighborhood **Front Drugstores**, four Mafia families wage a five-year shadow war over contraband supply lines, crooked politicians, and city turf.
 
-Bạn không chỉ là một tay buôn lậu đơn lẻ — bạn là **Bố Già (The Don)** nắm trong tay vận mệnh cả một đế chế ngầm suốt **chiến dịch 60 tháng (5 năm lịch sử)** từ *Thời Hoàng Kim 1928*, vượt qua cơn địa chấn *Đại Suy Thoái 1929*, cho đến cuộc vây ráp khốc liệt của đặc vụ liên bang *FBI "Untouchables"*.
-
----
-
-## 📸 Hình Ảnh Giao Diện Trực Tiếp Trong Game
-
-### 1. Bộ Lọc Chiến Thuật 3D (Tactical Overlays) — Đọc Chiến Trường Trong Nháy Mắt
-Bật tắt tức thì 4 lớp phủ 3D (`🏙️ Chuẩn` · `🏴 Địa bàn` · `💰 Cơ hội` · `🚨 Rủi ro`): viền khối 3D phát sáng **xanh ngọc** ở quận mua rẻ nhất, **vàng kim** ở quận bán đắt nhất, **đỏ thẫm** tại nơi đặc vụ FBI Eliot Ness đang phục kích!
-
-<img src="assets/screenshots/02-tactical-3d-overlay.png" alt="Bộ lọc chiến thuật 3D — Cơ hội buôn bán & Viền quận phát sáng" width="100%" />
-
-### 2. Chợ Đen 8 Mặt Hàng & Hệ Thống Bảng Giá 12 Quận Chống Lũng Đoạn
-Đặt lệnh mua/bán linh hoạt theo số lượng, cơ chế **trượt giá lũy tiến (±5%/đơn vị)**, **chênh lệch Mua–Bán (~10% phí cò)**, khóa giao dịch 1 chiều chống rửa tiền ảo, và bảng so sánh tức thì toàn bộ **12 quận × 8 mặt hàng**.
-
-<img src="assets/screenshots/03-black-market-drawer.png" alt="Giao diện Chợ Đen 1928 & Đặt lệnh 8 mặt hàng" width="100%" />
+Step into the shoes of **The Don** across a **60-month historical campaign** — from the booming **Roaring Twenties (1928)**, through the shock of the **1929 Great Depression**, to the relentless **FBI "Untouchables"** crackdown led by Special Agent Eliot Ness. Switch seamlessly between **English & Vietnamese (`🇬🇧 EN / 🇻🇳 VI`)** at any moment right inside the game!
 
 ---
 
-## 👑 Tứ Đại Bố Già — Vòng Khắc Chế & Bổ Sung Liên Minh
+### 📸 Live 3D Gameplay Showcase
 
-Mỗi Bố Già sở hữu **thuộc tính độc quyền**, **vòng khắc chế chiến thuật** (`Moretti > Sterling > Costello > Bellini > Moretti`) và **kỹ năng bổ trợ đồng minh** khi ký Hiệp ước Liên minh:
+#### 1. 3D Tactical Overlays — Read the Entire Underworld at a Glance
+Toggle 4 real-time 3D map layers (`🏙️ Standard` · `🏴 Turf` · `💰 Trade` · `🚨 Threat`): glowing 3D district borders highlight the **cheapest buy districts (emerald)**, **highest sell districts (gold)**, **family territories**, and **FBI Untouchables / Police Patrol zones (crimson & blue)**.
+
+<img src="assets/screenshots/02-tactical-3d-overlay.png" alt="3D Tactical Trade Overlay" width="100%" />
+
+#### 2. Black Market Ledger (8 Goods × 12 Districts) & Anti-Exploit Economy
+Trade 8 contraband & apothecary goods with custom order quantities, **progressive slippage (±5%/unit)**, realistic **Bid–Ask spreads**, one-way monthly trade locks, and an instant **12-District Price Matrix**.
+
+<img src="assets/screenshots/03-black-market-drawer.png" alt="1928 Black Market Drawer & Order Book" width="100%" />
+
+---
+
+### 👑 The Four Godfathers — Counter Cycle & Alliance Synergies
+Counter Cycle: **`Moretti > Sterling > Costello > Bellini > Moretti`**
 
 <div align="center">
 
-| <img src="assets/don-moretti.jpg" width="130" /><br/>**Don Moretti**<br/>*Bạo Chúa Phố Cảng* | <img src="assets/don-bellini.jpg" width="130" /><br/>**Don Bellini**<br/>*Bóng Ma Nghị Trường* | <img src="assets/don-costello.jpg" width="130" /><br/>**Don Costello**<br/>*Vua Đường Phố* | <img src="assets/don-sterling.jpg" width="130" /><br/>**Don Sterling**<br/>*Tài Phiệt Phố Wall* |
+| <img src="assets/don-moretti.jpg" width="130" /><br/>**Don Moretti**<br/>*Harbor Tyrant* | <img src="assets/don-bellini.jpg" width="130" /><br/>**Don Bellini**<br/>*Senate Phantom* | <img src="assets/don-costello.jpg" width="130" /><br/>**Don Costello**<br/>*King of the Streets* | <img src="assets/don-sterling.jpg" width="130" /><br/>**Don Sterling**<br/>*Wall Street Tycoon* |
 | :---: | :---: | :---: | :---: |
-| ⚔️ **Hỏa Lực** | 🏛️ **Chính Trị** | 🎯 **Đường Phố** | 💰 **Tài Phiệt** |
-| +2 Công, tuyển Đàn Em rẻ -20% (\$60). Khắc chế *Sterling*. | +3 Mưu, Thao túng Chính trị & Hối lộ rẻ -30%. Khắc chế *Moretti*. | +2 Thủ, +3 ô kho xe, Phục kích rẻ -\$20. Khắc chế *Bellini*. | Khởi đầu \$350, hạn mức Rửa tiền +\$50/lượt. Khắc chế *Costello*. |
-| *Đồng minh*: +2 Công giao tranh | *Đồng minh*: -25% phí Hối lộ & Ngân hàng | *Đồng minh*: Miễn phí Taxi & +1 Thủ | *Đồng minh*: Cổ tức +\$40 Tiền Sạch/tháng |
+| ⚔️ **Firepower** | 🏛️ **Politics** | 🎯 **Street Ops** | 💰 **Finance** |
+| +2 ATK, -20% Soldier hire cost (\$60). Counters *Sterling*. | +3 INT, -30% Political Ops & Bribes. Counters *Moretti*. | +2 DEF, +3 Cargo slots, -\$20 Ambush. Counters *Bellini*. | Starts with \$350, +\$50 Launder cap. Counters *Costello*. |
+| *Ally Perk*: +2 Combat ATK | *Ally Perk*: -25% Bribe & Bank Fees | *Ally Perk*: Free Taxi & +1 DEF | *Ally Perk*: +\$40 Clean Dividend/mo |
 
 </div>
 
 ---
 
-## 🏙️ Đại Đô Thị 3D 12 Quận — Kiến Trúc & Đặc Trưng Riêng Biệt
+### 🏙️ 12 Distinct 3D Districts (4×3 Living Metropolis)
+Built with **Three.js WebGL** in a cinematic matte 1920s golden-hour palette — featuring **right-hand lane vehicle physics** (acceleration, braking with taillights, collision avoidance, spinning wheels), **sidewalk pedestrians & patrolling gangsters**, **3D cargo truck convoys**, and **3D gang shootouts**.
 
-Thành phố **New Verbena** được dựng bằng **Three.js WebGL** với bảng màu điện ảnh 1920s nhám lì (*matte golden-hour*), lưới giao thông 5×4 (20 ngã tư), **vật lý xe cộ chạy đúng làn bên phải** (tăng tốc, phanh đỏ đèn, tránh va chạm, xoay bánh xe), **cư dân & băng đảng đi đúng vỉa hè**, **đoàn xe tải chở thùng hàng 3D** và **đấu súng băng đảng 3D**.
-
-| # | Quận | Công Trình 3D Nhận Diện | Đặc Trưng Kinh Tế & Cơ Chế Độc Quyền |
+| # | District | 3D Landmark | Unique Economic & Gameplay Trait |
 |---|---|---|---|
-| 1 | **Bến Cảng** (*The Docks*) | Vịnh tàu, cầu gỗ, tàu kéo nhả khói, cần cẩu | Xì Gà, Bourbon, Absinthe & Cồn rẻ; nâng cấp kho xe giảm **-\$30** (\$90) |
-| 2 | **Ga Xe Lửa** (*Union Station*) | Nhà ga vòm sắt, tháp đồng hồ, toa tàu hàng | Cồn & Xì Gà rẻ (-14%); đi **Taxi từ đây đến MỌI quận đều MIỄN PHÍ** |
-| 3 | **Khu Tài Chính** (*Wall District*) | Tháp Art Deco 3 tầng, Ngân hàng mái đồng | Mua hàng cao cấp giá cắt cổ (+25%); **Rửa tiền trực tiếp qua Ngân hàng** |
-| 4 | **Khu Phố Tàu** (*Chinatown*) | Lầu mái cong 2 tầng, giàn đèn lồng đỏ cam | Laudanum (-24%) & Bột Tuyết (-16%) rẻ nhất; phiên hàng cấm **giảm -1 Heat** |
-| 5 | **Khu Dân Cư** (*Little Italy*) | Nhà thờ đá Gothic 2 tháp chuông, phố gạch | Tiêu thụ Tonic, Xì Gà & Bourbon giá cao (+15%); tuyển Đàn Em rẻ **-\$15** |
-| 6 | **Đại Lộ Jazz** (*Jazz Midtown*) | Nhà hát Art Deco bảng hiệu sáng, tháp khách sạn | Bán Bourbon & Absinthe giá đỉnh (+27%); mở Hiệu thuốc lãi **+\$25 Tiền Sạch/tháng** |
-| 7 | **Phố Bệnh Viện** (*St. Jude Medical*) | Bệnh viện chữ H có chữ thập đỏ trên mái | Tonic (-22%), Laudanum & Kê Đơn rẻ; mọi phiên hàng cấm **giảm -1 Heat** |
-| 8 | **Phố Sòng Bạc** (*Velvet Quarter*) | Cung điện Sòng bạc mái vòm vàng, đài phun nước | Bột Tuyết & Xì Gà giá cao (+24%); **Rửa tiền không cần tiệm** (phí 10%, hạn mức +\$100) |
-| 9 | **Khu Công Nghiệp** (*Ironworks*) | 2 nhà xưởng lớn, 3 ống khói, bồn chứa thép | Tonic & Cồn rẻ (-18%); chủ địa bàn (`🏴`) nhận **+2 Cồn Tinh Khiết miễn phí/tháng** |
-| 10 | **Khu Ổ Chuột** (*The Bowery*) | Phố gạch cũ chật hẹp, thùng lửa hẻm tối | **Phục Kích rẻ -50%**, Tuyển Đàn Em rẻ **-\$15**, **Cướp Hàng +2 Công** |
-| 11 | **Phố Tòa Án** (*Federal Court*) | Tòa án Liên bang 6 cột đá & bậc thềm lớn | Kê Đơn Giả giá cao (+18%); **Thao túng Chính trị -20%**, Chỉ điểm **+1 Heat phụ** |
-| 12 | **Tòa Thị Chính** (*City Hall*) | Dinh Thị trưởng mái vòm đồng xanh & công viên | Nguồn Kê Đơn Giả rẻ nhất (-20%); Hối lộ **-3 Heat**, miễn tuần tra ngẫu nhiên |
+| 1 | **The Docks** | Harbor cove, wooden pier, smoking tugboat & crane | Cheap Cigars, Bourbon, Absinthe & Spirit; **Cargo upgrades -\$30 (\$90)** |
+| 2 | **Union Station** | Arched iron train shed, clock tower & freight cars | Cheap Spirit & Cigars (-14%); **FREE Taxi (\$0) to ANY district** |
+| 3 | **Wall District** | 3-tier Art Deco skyscraper & verdigris-dome bank | Top luxury prices (+25%); **Direct Bank Laundering** without a Drugstore |
+| 4 | **Chinatown** | 2-tier red-gold pagoda & glowing street lanterns | Cheapest Laudanum (-24%) & Snow (-16%); **-1 Heat** on contraband trades |
+| 5 | **Little Italy** | Twin-tower Gothic church & brick rowhouses | High demand for Tonic, Cigars & Bourbon (+15%); **Soldiers -\$15 cheaper** |
+| 6 | **Jazz Midtown** | Grand Art Deco theater marquee & jazz hotel | Peak Bourbon & Absinthe prices (+27%); **Drugstore earns +\$25 Clean/mo** |
+| 7 | **St. Jude Medical** | H-shaped hospital with rooftop red cross | Cheap Tonic (-22%), Laudanum & Permits; **-1 Heat** on contraband trades |
+| 8 | **Velvet Quarter** | Gold-domed Casino palace & plaza fountain | High Snow & Cigar prices (+24%); **Casino Laundering (10% fee, +\$100 cap)** |
+| 9 | **Ironworks** | Brick factories, 3 smokestacks & steel tanks | Cheap Tonic & Spirit (-18%); **Turf owner gets +2 free Spirit/mo** |
+| 10 | **The Bowery** | Crowded tenements & back-alley burn barrels | **Ambushes -50%**, **Soldiers -\$15**, and **+2 ATK when Hijacking here** |
+| 11 | **Federal Court** | Neoclassical 6-column courthouse & grand steps | High Permit prices (+18%); **Politics -20%**, **Tip-Off deals +1 extra Heat** |
+| 12 | **City Hall** | Verdigris-dome Capitol & fountain park | Cheapest Permits (-20%); **Bribe clears -3 Heat**, never randomly patrolled |
 
 ---
 
-## ⚔️ Chiều Sâu Chiến Thuật Grand Strategy
-
-* **🕰️ 3 Kỷ Nguyên Lịch Sử (1928–1932)**:
-  * *Hồi I — Thời Hoàng Kim*: Mở rộng địa bàn và dựng chuỗi hiệu thuốc bình phong.
-  * *Hồi II — Đại Suy Thoái 1929*: Ngân hàng Phố Wall tăng phí rửa tiền +4%, lãi nợ đen tăng vọt lên 30%/tháng.
-  * *Hồi III — Chiến Dịch FBI "Untouchables"*: Đặc vụ **Eliot Ness** đích thân dẫn đội truy lùng gia tộc dẫn đầu trên bản đồ 3D (cơ chế chống snowball cực gay cấn).
-* **🏆 3 Con Đường Chiến Thắng Sớm**:
-  1. **Trùm Kinh Tế**: Tích lũy đủ mốc Tiền Sạch mục tiêu (\$2.200 – \$5.000) để tẩy trắng thành đại tài phiệt hợp pháp.
-  2. **Bá Chủ Thế Giới Ngầm**: Kiểm soát **≥ 9/12 quận** và giữ vững **3 tháng liên tiếp**.
-  3. **Bóng Ma Nghị Trường**: Hoàn thành chuỗi **3 bước Thao Túng Bầu Cử** để dựng Thị Trưởng bù nhìn.
-* **🏗️ Nâng Cấp Địa Bàn 3 Nhánh & Hành Lang An Toàn**:
-  * Xây dựng **🥃 Hầm Rượu / Xưởng Chế** (tự sản xuất hàng), **🏰 Đồn Canh Băng Đảng** (+3 Thủ, quét sạch ổ phục kích) hoặc **🎷 CLB Rửa Tiền Ngầm** (+\$40 Tiền Sạch/tháng).
-  * Kiểm soát **≥ 3 quận liền kề** tự động kích hoạt **🛡️ Hành Lang An Toàn** (+2 Thủ, -1 Heat).
-* **🚚 Tuyến Vận Chuyển Ngầm Tự Động (3D Convoys)**: Thiết lập tối đa 2 tuyến buôn tự động giữa các quận — đoàn xe tải 3D tự lăn bánh trên đại lộ mỗi cuối tháng để sinh lời (có nguy cơ bị đối thủ hoặc FBI đánh chặn!).
-* **🗣️ Mật Báo & Ông Trùm Phát Biểu**: Hàng trăm tình huống ngoại giao/âm mưu ngẫu nhiên (ghim hàng, rủ đánh hội đồng, bắt cóc tống tiền, chia phần hối lộ, họp thượng đỉnh).
-* **📩 Hợp Đồng Mật**: Nhiệm vụ ngắn hạn xuất hiện mỗi 3 tháng với phần thưởng lớn Tiền Sạch & Đàn Em.
+### ⚔️ Grand Strategy Depth
+* **🕰️ 3 Historical Eras**: *Act I: Roaring Twenties* → *Act II: Great Depression 1929* (+4% Bank fees, 30% Loan Shark interest) → *Act III: FBI "Untouchables"* (Eliot Ness hunts the #1 leader directly on the 3D map).
+* **🏆 3 Early Victory Paths**: **Tycoon Victory** (\$2,200–\$5,000 Clean Cash) · **Underworld Hegemony** (hold 9/12 districts for 3 consecutive months) · **Puppet Mayor** (complete the 3-stage Election Manipulation chain).
+* **🏗️ 3-Branch Turf Facilities & Safe Corridors**: Build a **🥃 Speakeasy Distillery** (+2 specialty goods/mo), **🏰 Syndicate Fortress** (+3 DEF here, +1 DEF adjacent, clears ambushes), or **🎷 Front Jazz Club** (+\$40 Clean/mo). Hold 3+ adjacent districts to activate a **🛡️ Safe Corridor** (+2 DEF, -1 Heat).
+* **🚚 Automated Smuggling Routes**: Assign soldiers to run up to 2 automated monthly trade routes with **live 3D cargo trucks** driving across the avenues (risk of rival/FBI interception!).
+* **📩 Secret Syndicate Contracts & 🗣️ Don Speech Cutscenes**: Recurring timed contracts and procedural Mafia boss encounters (market cornering, joint hits, kidnapping ransoms, summit pacts).
 
 ---
 
-## 🚀 Cách Chơi Ngay
+### 🚀 How to Play
+* **Play Online**: 👉 **[https://tranminhmanh.github.io/apothecary-syndicate/](https://tranminhmanh.github.io/apothecary-syndicate/)**
+* **Run Offline (Zero Build)**:
+  ```bash
+  git clone https://github.com/tranminhmanh/apothecary-syndicate.git
+  cd apothecary-syndicate
+  # Open index.html directly in Chrome, Edge, or Firefox!
+  ```
+* **Controls**: `Left-drag` Pan · `Right-drag` or `Q/E` Orbit 3D · `Scroll` Zoom · `Click District Plaque` Remote Scout · Top-right `🇬🇧 EN / 🇻🇳 VI` Instant Language Switch.
 
-Trò chơi được xây dựng thuần **HTML5 / CSS3 / Vanilla JS + Three.js r128**, **không cần cài đặt hay build tool**:
+---
+---
 
-1. **Chơi trực tiếp trên web** (GitHub Pages):  
-   👉 **[https://tranminhmanh.github.io/apothecary-syndicate/](https://tranminhmanh.github.io/apothecary-syndicate/)**
-2. **Hoặc tải về chạy offline**:
-   ```bash
-   git clone https://github.com/tranminhmanh/apothecary-syndicate.git
-   cd apothecary-syndicate
-   # Mở trực tiếp file index.html bằng Chrome / Edge / Firefox!
-   ```
-3. **Điều khiển Bản Đồ 3D**:
-   * `Kéo chuột trái`: Lia bản đồ quanh 12 quận.
-   * `Kéo chuột phải` hoặc phím `Q` / `E`: Xoay góc nhìn 3D tự do.
-   * `Cuộn chuột`: Phóng to / thu nhỏ toàn cảnh New Verbena.
-   * `Bấm vào biển tên quận`: Soi giá từ xa (0 AP) và điều xe sang quận đó.
+<a id="-tiếng-việt"></a>
+## 🇻🇳 TIẾNG VIỆT
+
+### 🥃 Bối Cảnh: Đại Đô Thị New Verbena (1928–1932)
+Năm **1928**, Đạo luật Cấm rượu phủ bóng đen lên đại đô thị cảng **New Verbena**. Dưới lớp vỏ bọc **Hiệu Thuốc Bình Phong**, bốn đại gia tộc Mafia bước vào cuộc chiến ngầm kéo dài **60 tháng (5 năm lịch sử)** — từ *Thời Hoàng Kim 1928*, vượt qua cú sốc *Đại Suy Thoái 1929*, cho đến chiến dịch vây ráp khốc liệt của đặc vụ *FBI "Untouchables"*.
+
+Game hỗ trợ **chuyển đổi ngôn ngữ trực tiếp Tiếng Việt ↔ Tiếng Anh (`🇻🇳 VI / 🇬🇧 EN`)** ngay trong lúc đang chơi mà không cần tải lại ván!
 
 ---
 
-## 📁 Cấu Trúc Dự Án
+### 🏙️ 12 Quận 3D Sống Động Với Đặc Trưng Riêng
+Dựng trên **Three.js WebGL** theo phong cách điện ảnh 1920s nhám lì (*matte golden-hour*) với **vật lý xe cộ chạy đúng làn**, cư dân & băng đảng đi đúng vỉa hè, **đoàn xe hàng 3D** và **đấu súng 3D**:
+
+1. **Bến Cảng** (*The Docks*): Nhập lậu Xì Gà, Bourbon, Absinthe & Cồn rẻ; nâng cấp kho xe giảm **-\$30** (\$90).
+2. **Ga Xe Lửa** (*Union Station*): Cồn & Xì Gà rẻ (-14%); đi **Taxi từ đây đến MỌI quận đều MIỄN PHÍ (\$0)**.
+3. **Khu Tài Chính** (*Wall District*): Mua hàng cao cấp giá cắt cổ (+25%); **Rửa tiền trực tiếp qua Ngân hàng**.
+4. **Khu Phố Tàu** (*Chinatown*): Laudanum (-24%) & Bột Tuyết (-16%) rẻ nhất; phiên hàng cấm **giảm -1 Heat**.
+5. **Khu Dân Cư** (*Little Italy*): Bán Tonic, Xì Gà & Bourbon giá cao (+15%); tuyển Đàn Em rẻ **-\$15**.
+6. **Đại Lộ Jazz** (*Jazz Midtown*): Bán Bourbon & Absinthe giá đỉnh (+27%); Hiệu thuốc tại đây lãi **+\$25 Tiền Sạch/tháng**.
+7. **Phố Bệnh Viện** (*St. Jude Medical*): Tonic (-22%), Laudanum & Kê Đơn rẻ; mọi phiên hàng cấm **giảm -1 Heat**.
+8. **Phố Sòng Bạc** (*Velvet Quarter*): Bột Tuyết & Xì Gà giá cao (+24%); **Rửa tiền không cần tiệm** (phí 10%, hạn mức +\$100).
+9. **Khu Công Nghiệp** (*Ironworks*): Tonic & Cồn rẻ (-18%); chủ địa bàn (`🏴`) nhận **+2 Cồn Tinh Khiết miễn phí/tháng**.
+10. **Khu Ổ Chuột** (*The Bowery*): **Phục Kích rẻ -50%**, Tuyển Đàn Em **-\$15**, **Cướp Hàng +2 Công**.
+11. **Phố Tòa Án** (*Federal Court*): Kê Đơn Giả bán giá cao (+18%); **Thao túng Chính trị -20%**, Chỉ điểm **+1 Heat phụ**.
+12. **Tòa Thị Chính** (*City Hall*): Nguồn Kê Đơn Giả rẻ nhất (-20%); Hối lộ **-3 Heat**, miễn tuần tra ngẫu nhiên.
+
+---
+
+### ⚔️ Các Cơ Chế Chiến Thuật Nổi Bật
+* **🕰️ 3 Kỷ Nguyên Lịch Sử**: *Hồi I: Thời Hoàng Kim* → *Hồi II: Đại Suy Thoái 1929* (Phí Ngân hàng +4%, lãi nợ đen 30%) → *Hồi III: FBI "Untouchables"* (Eliot Ness truy lùng gia tộc dẫn đầu trên bản đồ 3D).
+* **🏆 3 Con Đường Thắng Sớm**: **Trùm Kinh Tế** (đạt mốc Tiền Sạch) · **Bá Chủ Thế Giới Ngầm** (giữ ≥ 9/12 quận suốt 3 tháng liên tiếp) · **Bóng Ma Nghị Trường** (hoàn thành chuỗi 3 bước Thao Túng Bầu Cử dựng Thị Trưởng bù nhìn).
+* **🏗️ Nâng Cấp Địa Bàn 3 Nhánh & Hành Lang An Toàn**: Xây **🥃 Hầm Rượu / Xưởng Chế**, **🏰 Đồn Canh Băng Đảng** (+3 Thủ, quét sạch ổ phục kích) hoặc **🎷 CLB Rửa Tiền Ngầm** (+\$40 Tiền Sạch/tháng). Kiểm soát ≥ 3 quận liền kề kích hoạt **🛡️ Hành Lang An Toàn** (+2 Thủ, -1 Heat).
+* **🚚 Tuyến Vận Chuyển Ngầm Tự Động**: Lập tối đa 2 tuyến buôn tự động — đoàn xe tải 3D tự lăn bánh mỗi tháng để sinh lời.
+* **🗺️ 4 Bộ Lọc Bản Đồ 3D & 📩 Hợp Đồng Mật**: Lọc nhanh *Chuẩn / Địa bàn / Cơ hội / Rủi ro* với viền khối 3D phát sáng và hoàn thành Hợp đồng mật nhận Tiền Sạch & Đàn Em.
+
+---
+
+### 📁 Cấu Trúc Dự Án / Project Structure
 
 ```text
 apothecary-syndicate/
-├── index.html          # Giao diện toàn màn hình 1928, HUD, 6 ngăn menu trượt & Modal
-├── style.css           # Phong cách Art Deco gỗ gụ, đồng khắc & giấy báo cổ 1928
-├── city3d.js           # Engine 3D Three.js: 12 quận, vật lý xe cộ, cư dân, đoàn xe & lớp phủ 3D
-├── game.js             # Lõi chiến thuật: Kinh tế 8 hàng × 12 quận, AI Bố Già, 3 Hồi, Chính trị & Tuyến ngầm
-├── RULEBOOK.md         # Bộ luật Board Game bản in đầy đủ cho người chơi bàn cờ vật lý
-└── assets/             # Chân dung 4 Bố Già & ảnh chụp màn hình gameplay
+├── index.html          # Full-viewport 1928 UI, HUD, 6 slide-out drawers & modals
+├── style.css           # 1928 mahogany, engraved brass & vintage newspaper styling
+├── i18n.js             # Live VI / EN bilingual dictionary & switcher
+├── city3d.js           # Three.js WebGL 3D 12-district metropolis, physics & overlays
+├── game.js             # Grand strategy engine: economy, AI Dons, 3 Eras, routes & politics
+├── RULEBOOK.md         # Printable tabletop board game rulebook
+└── assets/             # 4 Godfather portraits & live 3D gameplay screenshots
 ```
 
----
-
-## 📄 Giấy Phép
-
-Phát hành theo giấy phép **MIT License** — tự do chơi, sửa đổi và chia sẻ.
+<a id="license"></a>
+## 📄 License / Giấy Phép
+Released under the **MIT License**.

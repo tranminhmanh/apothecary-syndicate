@@ -21,9 +21,9 @@ const MAX_ROUTES_PER_PLAYER = 2;
 const ROUTE_ESCORTS = 4;
 
 const FACILITIES = {
-  distillery: { id: 'distillery', icon: '🥃', name: 'Hầm Rượu / Xưởng Chế', cost: 180, desc: '+2 hàng đặc sản/tháng (đầy kho → tự quy ra Tiền Bẩn).' },
-  fortress:   { id: 'fortress',   icon: '🏰', name: 'Đồn Canh Băng Đảng',   cost: 160, desc: '+3 Thủ tại quận, +1 Thủ quận kề & phá ổ Phục Kích địch.' },
-  front_club: { id: 'front_club', icon: '🎷', name: 'CLB Rửa Tiền Ngầm',    cost: 200, desc: 'Thu thụ động +$40 Tiền Sạch/tháng không cần AP.' },
+  distillery: { id: 'distillery', icon: '🥃', name: 'Hầm Rượu / Xưởng Chế', nameEn: 'Speakeasy Distillery', cost: 180, desc: '+2 hàng đặc sản/tháng (đầy kho → tự quy ra Tiền Bẩn).', descEn: '+2 specialty goods/mo (overflow auto-sells for Dirty Cash).' },
+  fortress:   { id: 'fortress',   icon: '🏰', name: 'Đồn Canh Băng Đảng',   nameEn: 'Syndicate Fortress',   cost: 160, desc: '+3 Thủ tại quận, +1 Thủ quận kề & phá ổ Phục Kích địch.', descEn: '+3 DEF here, +1 DEF adjacent & clears enemy ambushes.' },
+  front_club: { id: 'front_club', icon: '🎷', name: 'CLB Rửa Tiền Ngầm',    nameEn: 'Front Jazz Club',      cost: 200, desc: 'Thu thụ động +$40 Tiền Sạch/tháng không cần AP.', descEn: 'Passive +$40 Clean Cash/mo without spending AP.' },
 };
 
 const DISTRICT_SPECIALTY_GOOD = {
@@ -33,16 +33,32 @@ const DISTRICT_SPECIALTY_GOOD = {
 };
 
 const ELECTION_STAGES = [
-  { stage: 1, name: 'Bước 1/3: Tài Trợ Tranh Cử', baseCost: 350 },
-  { stage: 2, name: 'Bước 2/3: Mua Chuộc Hội Đồng', baseCost: 550 },
-  { stage: 3, name: 'Bước 3/3: Dựng Thị Trưởng Bù Nhìn (THẮNG NGAY!)', baseCost: 800 },
+  { stage: 1, name: 'Bước 1/3: Tài Trợ Tranh Cử', nameEn: 'Stage 1/3: Fund Campaign', baseCost: 350 },
+  { stage: 2, name: 'Bước 2/3: Mua Chuộc Hội Đồng', nameEn: 'Stage 2/3: Bribe City Council', baseCost: 550 },
+  { stage: 3, name: 'Bước 3/3: Dựng Thị Trưởng Bù Nhìn (THẮNG NGAY!)', nameEn: 'Stage 3/3: Install Puppet Mayor (INSTANT WIN!)', baseCost: 800 },
 ];
 
 const ERAS = {
-  1: { id: 1, name: 'Hồi I · Thời Hoàng Kim (1928–1929)', badge: '🥂 HỒI I: HOÀNG KIM', desc: 'Kinh tế phồn vinh, dễ tích vốn mở rộng địa bàn 12 quận.' },
-  2: { id: 2, name: 'Hồi II · Đại Suy Thoái 1929', badge: '📉 HỒI II: ĐẠI SUY THOÁI', desc: 'Khủng hoảng Phố Wall: Phí ngân hàng +4%, lãi nợ đen lên 30%/tháng, giá chợ đen biến động mạnh!' },
-  3: { id: 3, name: 'Hồi III · Chiến Dịch FBI "Untouchables"', badge: '🕵️‍♂️ HỒI III: FBI UNTOUCHABLES', desc: 'Đặc vụ Eliot Ness xuất hiện trên bản đồ 3D, truy lùng gia tộc dẫn đầu (+2 Heat & chặn rửa tiền nơi FBI đóng)!' },
+  1: { id: 1, name: 'Hồi I · Thời Hoàng Kim (1928–1929)', badge: '🥂 HỒI I: HOÀNG KIM', badgeEn: '🥂 ACT I: ROARING 20s', desc: 'Kinh tế phồn vinh, dễ tích vốn mở rộng địa bàn 12 quận.' },
+  2: { id: 2, name: 'Hồi II · Đại Suy Thoái 1929', badge: '📉 HỒI II: ĐẠI SUY THOÁI', badgeEn: '📉 ACT II: DEPRESSION', desc: 'Khủng hoảng Phố Wall: Phí ngân hàng +4%, lãi nợ đen lên 30%/tháng, giá chợ đen biến động mạnh!' },
+  3: { id: 3, name: 'Hồi III · Chiến Dịch FBI "Untouchables"', badge: '🕵️‍♂️ HỒI III: FBI UNTOUCHABLES', badgeEn: '🕵️‍♂️ ACT III: UNTOUCHABLES', desc: 'Đặc vụ Eliot Ness xuất hiện trên bản đồ 3D, truy lùng gia tộc dẫn đầu (+2 Heat & chặn rửa tiền nơi FBI đóng)!' },
 };
+
+function isEn() { return window.I18N && window.I18N.lang === 'en'; }
+function dName(d) { return isEn() ? d.en : d.name; }
+function dPerk(d) { return isEn() ? (d.perkEn || d.perk) : d.perk; }
+function gShort(g) { return isEn() ? (g.shortEn || g.short) : g.short; }
+function getDrawerTitle(name) {
+  const map = {
+    market: T('🏪 CHỢ ĐEN & BẢNG GIÁ 12 QUẬN', '🏪 BLACK MARKET & 12-DISTRICT LEDGER'),
+    office: T('💼 VĂN PHÒNG BỐ GIÀ', '💼 DON\'S OFFICE & EMPIRE'),
+    crew: T('🎖️ ĐÀN EM & TƯỚNG LĨNH', '🎖️ SOLDIERS & LIEUTENANTS'),
+    intel: T('🎯 TÁC CHIẾN & TÌNH BÁO GIA TỘC', '🎯 OPERATIONS & RIVAL INTEL'),
+    news: T('🏛️ CHÍNH TRƯỜNG, BÁO CHÍ & VĨ MÔ', '🏛️ POLITICS, PRESS & MACRO'),
+    log: T('📜 NHẬT KÝ THẾ GIỚI NGẦM', '📜 UNDERWORLD CHRONICLE'),
+  };
+  return map[name] || 'MENU';
+}
 
 function getTycoonTargetClean(maxRounds) {
   return maxRounds <= 12 ? 2200 : maxRounds <= 30 ? 3500 : 5000;
@@ -66,14 +82,14 @@ const DRAWER_TITLES = {
 };
 
 const GOODS = [
-  { id: 'tonic', name: 'Thuốc Ho Thảo Dược', short: 'Tonic', color: '#52b788', baseMin: 14, baseMax: 32, heat: 0, contraband: false, baseStock: 9 },
-  { id: 'cigars', name: 'Xì Gà Lậu Cuba', short: 'Xì Gà', color: '#c98a4b', baseMin: 28, baseMax: 60, heat: 1, contraband: true, baseStock: 8 },
-  { id: 'bourbon', name: 'Rượu Kê Đơn', short: 'Bourbon', color: '#dd8b28', baseMin: 42, baseMax: 88, heat: 1, contraband: true, baseStock: 7 },
-  { id: 'absinthe', name: 'Absinthe Pháp', short: 'Absinthe', color: '#38d39f', baseMin: 62, baseMax: 128, heat: 2, contraband: true, baseStock: 6 },
-  { id: 'laudanum', name: 'Thuốc Phiện Y Tế', short: 'Laudanum', color: '#a864fd', baseMin: 82, baseMax: 158, heat: 2, contraband: true, baseStock: 5 },
-  { id: 'spirit', name: 'Cồn Tinh Khiết', short: 'Cồn', color: '#cbd5e1', baseMin: 118, baseMax: 228, heat: 3, contraband: true, baseStock: 4 },
-  { id: 'alkaloid', name: 'Bột Tuyết Y Khoa', short: 'Bột Tuyết', color: '#f8fafc', baseMin: 165, baseMax: 310, heat: 3, contraband: true, baseStock: 3 },
-  { id: 'permits', name: 'Kê Đơn Giả Liên Bang', short: 'Kê Đơn', color: '#f43f5e', baseMin: 215, baseMax: 395, heat: 4, contraband: true, baseStock: 2 },
+  { id: 'tonic', name: 'Thuốc Ho Thảo Dược', short: 'Tonic', shortEn: 'Tonic', color: '#52b788', baseMin: 14, baseMax: 32, heat: 0, contraband: false, baseStock: 9 },
+  { id: 'cigars', name: 'Xì Gà Lậu Cuba', short: 'Xì Gà', shortEn: 'Cigars', color: '#c98a4b', baseMin: 28, baseMax: 60, heat: 1, contraband: true, baseStock: 8 },
+  { id: 'bourbon', name: 'Rượu Kê Đơn', short: 'Bourbon', shortEn: 'Bourbon', color: '#dd8b28', baseMin: 42, baseMax: 88, heat: 1, contraband: true, baseStock: 7 },
+  { id: 'absinthe', name: 'Absinthe Pháp', short: 'Absinthe', shortEn: 'Absinthe', color: '#38d39f', baseMin: 62, baseMax: 128, heat: 2, contraband: true, baseStock: 6 },
+  { id: 'laudanum', name: 'Thuốc Phiện Y Tế', short: 'Laudanum', shortEn: 'Laudanum', color: '#a864fd', baseMin: 82, baseMax: 158, heat: 2, contraband: true, baseStock: 5 },
+  { id: 'spirit', name: 'Cồn Tinh Khiết', short: 'Cồn', shortEn: 'Spirit', color: '#cbd5e1', baseMin: 118, baseMax: 228, heat: 3, contraband: true, baseStock: 4 },
+  { id: 'alkaloid', name: 'Bột Tuyết Y Khoa', short: 'Bột Tuyết', shortEn: 'Snow', color: '#f8fafc', baseMin: 165, baseMax: 310, heat: 3, contraband: true, baseStock: 3 },
+  { id: 'permits', name: 'Kê Đơn Giả Liên Bang', short: 'Kê Đơn', shortEn: 'Permits', color: '#f43f5e', baseMin: 215, baseMax: 395, heat: 4, contraband: true, baseStock: 2 },
 ];
 
 // 4 GODFATHER ARCHETYPES WITH COUNTER CYCLE & ALLIANCE SYNERGY
@@ -156,11 +172,11 @@ const LIEUTENANTS = [
 ];
 
 const MARKET_REGIMES = [
-  { id: 'stable', name: 'Ổn Định', priceMult: 1.0, contrabandMult: 1.0, stockMult: 1.0, extraHeat: 0, federalDelta: 0 },
-  { id: 'boom', name: 'Bùng Nổ Cầu', priceMult: 1.16, contrabandMult: 1.06, stockMult: 1.0, extraHeat: 0, federalDelta: 0 },
-  { id: 'shortage', name: 'Khan Hàng Chợ Đen', priceMult: 1.05, contrabandMult: 1.24, stockMult: 0.65, extraHeat: 0, federalDelta: 1 },
-  { id: 'glut', name: 'Bão Hòa / Phá Giá', priceMult: 0.82, contrabandMult: 0.95, stockMult: 1.35, extraHeat: 0, federalDelta: -1 },
-  { id: 'clampdown', name: 'Siết Chặt Liên Bang', priceMult: 1.0, contrabandMult: 1.20, stockMult: 0.8, extraHeat: 1, federalDelta: 1 },
+  { id: 'stable', name: 'Ổn Định', nameEn: 'Stable', priceMult: 1.0, contrabandMult: 1.0, stockMult: 1.0, extraHeat: 0, federalDelta: 0 },
+  { id: 'boom', name: 'Bùng Nổ Cầu', nameEn: 'Demand Boom', priceMult: 1.16, contrabandMult: 1.06, stockMult: 1.0, extraHeat: 0, federalDelta: 0 },
+  { id: 'shortage', name: 'Khan Hàng Chợ Đen', nameEn: 'Supply Shortage', priceMult: 1.05, contrabandMult: 1.24, stockMult: 0.65, extraHeat: 0, federalDelta: 1 },
+  { id: 'glut', name: 'Bão Hòa / Phá Giá', nameEn: 'Market Glut', priceMult: 0.82, contrabandMult: 0.95, stockMult: 1.35, extraHeat: 0, federalDelta: -1 },
+  { id: 'clampdown', name: 'Siết Chặt Liên Bang', nameEn: 'Federal Clampdown', priceMult: 1.0, contrabandMult: 1.20, stockMult: 0.8, extraHeat: 1, federalDelta: 1 },
 ];
 
 const DISTRICTS = [
@@ -171,6 +187,7 @@ const DISTRICTS = [
     bias: { tonic: 0.95, cigars: 0.78, bourbon: 0.80, absinthe: 0.85, laudanum: 0.96, spirit: 0.82, alkaloid: 0.95, permits: 1.05 },
     stockBias: { tonic: 1.0, cigars: 1.45, bourbon: 1.35, absinthe: 1.2, laudanum: 0.9, spirit: 1.35, alkaloid: 0.9, permits: 0.8 },
     perk: '⚓ Cửa ngõ nhập lậu: Xì Gà, Bourbon, Absinthe & Cồn rẻ. Nâng cấp kho xe tại đây giảm -$30 ($90)!',
+    perkEn: '⚓ Smuggler Gateway: Cheap Cigars, Bourbon, Absinthe & Spirit. Cargo upgrades cost -$30 ($90) here!',
   },
   {
     id: 'rail_yard', name: 'Ga Xe Lửa', en: 'Union Station',
@@ -178,6 +195,7 @@ const DISTRICTS = [
     bias: { tonic: 0.92, cigars: 0.86, bourbon: 0.88, absinthe: 0.95, laudanum: 0.95, spirit: 0.86, alkaloid: 0.96, permits: 0.98 },
     stockBias: { tonic: 1.2, cigars: 1.25, bourbon: 1.2, absinthe: 1.0, laudanum: 1.0, spirit: 1.3, alkaloid: 0.95, permits: 1.0 },
     perk: '🚂 Đầu mối liên bang: Cồn & Xì Gà rẻ (-14%). Đi Taxi từ Ga Xe Lửa đến MỌI quận đều MIỄN PHÍ ($0)!',
+    perkEn: '🚂 Federal Rail Hub: Cheap Spirit & Cigars (-14%). Travel from Union Station to ANY district is FREE ($0)!',
   },
   {
     id: 'wall', name: 'Khu Tài Chính', en: 'Wall District',
@@ -185,6 +203,7 @@ const DISTRICTS = [
     bias: { tonic: 1.05, cigars: 1.12, bourbon: 1.10, absinthe: 1.22, laudanum: 1.22, spirit: 1.24, alkaloid: 1.28, permits: 1.22 },
     stockBias: { tonic: 0.9, cigars: 0.85, bourbon: 0.85, absinthe: 0.8, laudanum: 0.75, spirit: 0.7, alkaloid: 0.7, permits: 0.8 },
     perk: '🏦 Phố Wall: Mua Absinthe, Laudanum, Cồn & Bột Tuyết giá cắt cổ (+25%). Rửa tiền trực tiếp qua Ngân hàng!',
+    perkEn: '🏦 High Finance: Top prices for Absinthe, Laudanum, Spirit & Snow (+25%). Launder cash directly at Wall Bank!',
   },
   {
     id: 'chinatown', name: 'Khu Phố Tàu', en: 'Chinatown',
@@ -192,6 +211,7 @@ const DISTRICTS = [
     bias: { tonic: 0.90, cigars: 0.95, bourbon: 1.05, absinthe: 1.02, laudanum: 0.76, spirit: 1.05, alkaloid: 0.84, permits: 1.0 },
     stockBias: { tonic: 1.1, cigars: 1.0, bourbon: 0.9, absinthe: 0.9, laudanum: 1.45, spirit: 0.9, alkaloid: 1.35, permits: 0.9 },
     perk: '🏮 Dược đường ngầm: Laudanum (-24%) & Bột Tuyết (-16%) rẻ nhất. Phiên hàng cấm tại đây giảm -1 Heat!',
+    perkEn: '🏮 Apothecary Dens: Cheapest Laudanum (-24%) & Snow (-16%). Contraband trade sessions gain -1 Heat here!',
   },
   // Row 1 (Heart of the City)
   {
@@ -200,6 +220,7 @@ const DISTRICTS = [
     bias: { tonic: 1.18, cigars: 1.16, bourbon: 1.15, absinthe: 1.12, laudanum: 0.95, spirit: 0.95, alkaloid: 0.92, permits: 0.95 },
     stockBias: { tonic: 1.2, cigars: 1.1, bourbon: 1.0, absinthe: 0.9, laudanum: 0.85, spirit: 0.8, alkaloid: 0.75, permits: 0.8 },
     perk: '⛪ Cái nôi gia tộc: Bán Tonic, Xì Gà & Bourbon giá cao (+15%). Tuyển Đàn Em tại đây rẻ -$15!',
+    perkEn: '⛪ Syndicate Cradle: Strong demand for Tonic, Cigars & Bourbon (+15%). Recruiting Soldiers costs -$15 here!',
   },
   {
     id: 'midtown', name: 'Đại Lộ Jazz', en: 'Jazz Midtown',
@@ -207,6 +228,7 @@ const DISTRICTS = [
     bias: { tonic: 1.05, cigars: 1.22, bourbon: 1.26, absinthe: 1.28, laudanum: 1.08, spirit: 1.12, alkaloid: 1.15, permits: 1.05 },
     stockBias: { tonic: 0.9, cigars: 0.85, bourbon: 0.75, absinthe: 0.75, laudanum: 0.85, spirit: 0.85, alkaloid: 0.8, permits: 0.85 },
     perk: '🎷 Thiên đường Speakeasy: Bán Bourbon & Absinthe giá cực đỉnh (+27%). Mở Hiệu Thuốc tại đây lãi thêm +$25 Tiền Sạch/tháng!',
+    perkEn: '🎷 Speakeasy Strip: Peak prices for Bourbon & Absinthe (+27%). Owning a Drugstore here yields +$25 Clean Cash/mo!',
   },
   {
     id: 'medical_row', name: 'Phố Bệnh Viện', en: 'St. Jude Medical',
@@ -214,6 +236,7 @@ const DISTRICTS = [
     bias: { tonic: 0.78, cigars: 0.98, bourbon: 0.96, absinthe: 0.98, laudanum: 0.82, spirit: 0.92, alkaloid: 0.94, permits: 0.85 },
     stockBias: { tonic: 1.5, cigars: 0.9, bourbon: 0.9, absinthe: 0.9, laudanum: 1.4, spirit: 1.1, alkaloid: 1.1, permits: 1.35 },
     perk: '🏥 Bình phong Y tế: Tonic (-22%), Laudanum & Kê Đơn rẻ. Mọi phiên hàng cấm tại đây được giảm -1 Heat!',
+    perkEn: '🏥 Medical Cover: Cheap Tonic (-22%), Laudanum & Permits. Contraband sessions gain -1 Heat (stacks with Doc Moreau)!',
   },
   {
     id: 'casino_row', name: 'Phố Sòng Bạc', en: 'Velvet Quarter',
@@ -221,6 +244,7 @@ const DISTRICTS = [
     bias: { tonic: 1.0, cigars: 1.20, bourbon: 1.18, absinthe: 1.18, laudanum: 1.12, spirit: 1.14, alkaloid: 1.26, permits: 1.12 },
     stockBias: { tonic: 0.85, cigars: 0.8, bourbon: 0.8, absinthe: 0.8, laudanum: 0.8, spirit: 0.8, alkaloid: 0.7, permits: 0.85 },
     perk: '🎰 Sòng bạc Rửa Tiền: Mua Bột Tuyết & Xì Gà giá cao (+24%). Rửa tiền không cần tiệm (phí 10%, hạn mức +$100)!',
+    perkEn: '🎰 Casino Laundering: High prices for Snow & Cigars (+24%). Launder without a Drugstore (10% fee, +$100 cap)!',
   },
   // Row 2 (South Industry, Underworld & Law)
   {
@@ -229,6 +253,7 @@ const DISTRICTS = [
     bias: { tonic: 0.84, cigars: 0.95, bourbon: 0.94, absinthe: 0.92, laudanum: 1.02, spirit: 0.82, alkaloid: 0.96, permits: 1.02 },
     stockBias: { tonic: 1.35, cigars: 1.0, bourbon: 1.1, absinthe: 1.0, laudanum: 0.85, spirit: 1.4, alkaloid: 0.9, permits: 0.8 },
     perk: '🏭 Lò chưng cất ngầm: Tonic & Cồn rẻ (-18%). Chủ địa bàn (🏴) nhận miễn phí +2 Cồn Tinh Khiết mỗi cuối tháng!',
+    perkEn: '🏭 Underground Stills: Cheap Tonic & Spirit (-18%). Turf owner (🏴) receives +2 free Spirit every month!',
   },
   {
     id: 'slums', name: 'Khu Ổ Chuột', en: 'The Bowery',
@@ -236,6 +261,7 @@ const DISTRICTS = [
     bias: { tonic: 0.86, cigars: 0.88, bourbon: 0.86, absinthe: 0.92, laudanum: 0.92, spirit: 0.90, alkaloid: 0.88, permits: 0.95 },
     stockBias: { tonic: 1.25, cigars: 1.2, bourbon: 1.2, absinthe: 1.05, laudanum: 1.1, spirit: 1.1, alkaloid: 0.95, permits: 0.85 },
     perk: '🗡️ Hang ổ thế giới ngầm: Phục Kích rẻ -50%, Tuyển Đàn Em rẻ -$15, và Cướp Hàng tại đây được +2 Công!',
+    perkEn: '🗡️ Underworld Den: Ambushes -50% cheaper, Soldiers -$15 cheaper, and Hijacking here gains +2 ATK!',
   },
   {
     id: 'courthouse', name: 'Phố Tòa Án', en: 'Federal Court',
@@ -243,6 +269,7 @@ const DISTRICTS = [
     bias: { tonic: 1.02, cigars: 1.06, bourbon: 1.04, absinthe: 1.06, laudanum: 1.05, spirit: 1.04, alkaloid: 1.10, permits: 1.18 },
     stockBias: { tonic: 0.9, cigars: 0.9, bourbon: 0.9, absinthe: 0.85, laudanum: 0.85, spirit: 0.85, alkaloid: 0.8, permits: 1.15 },
     perk: '⚖️ Sân sau Công lý: Kê Đơn Giả bán giá cao (+18%). Thao túng Chính trị giảm -20%, Chỉ điểm gây thêm +1 Heat!',
+    perkEn: '⚖️ Backroom Justice: High Permit prices (+18%). Political Ops cost -20%, Tip-Off inflicts +1 extra Heat!',
   },
   {
     id: 'city_hall', name: 'Tòa Thị Chính', en: 'City Hall',
@@ -250,6 +277,7 @@ const DISTRICTS = [
     bias: { tonic: 1.0, cigars: 1.08, bourbon: 1.05, absinthe: 1.08, laudanum: 1.08, spirit: 1.05, alkaloid: 1.12, permits: 0.80 },
     stockBias: { tonic: 0.9, cigars: 0.9, bourbon: 0.85, absinthe: 0.85, laudanum: 0.8, spirit: 0.75, alkaloid: 0.8, permits: 1.55 },
     perk: '🏛️ Quyền lực tối cao: Nguồn Kê Đơn Giả rẻ nhất (-20%). Hối lộ giảm -3 Heat, chỉ điểm không tăng Heat, miễn tuần tra!',
+    perkEn: '🏛️ Seat of Power: Cheapest Permits (-20%). Bribes clear -3 Heat, Tip-Off adds 0 self-Heat, never randomly patrolled!',
   },
 ];
 
@@ -297,7 +325,7 @@ function openDrawer(name) {
   const shell = document.getElementById('drawerShell');
   shell.classList.remove('closed');
   shell.classList.toggle('wide-drawer', name === 'market');
-  document.getElementById('drawerTitle').textContent = DRAWER_TITLES[name] || 'MENU';
+  document.getElementById('drawerTitle').textContent = getDrawerTitle(name);
 
   document.querySelectorAll('.drawer-pane').forEach((p) => p.classList.add('hidden'));
   const targetPane = document.getElementById(`pane-${name}`);
@@ -1971,7 +1999,7 @@ function renderAll() {
   const activeEl = document.getElementById('activePlayerDisplay');
   activeEl.textContent = p.name + (p.isBot ? ' (AI)' : '');
   activeEl.style.color = p.color;
-  document.getElementById('roundDisplay').textContent = `${formatCalendarDate(state.round, state.maxRounds)} · ${ERAS[state.currentEra].badge}`;
+  document.getElementById('roundDisplay').textContent = `${formatCalendarDate(state.round, state.maxRounds)} · ${isEn() ? ERAS[state.currentEra].badgeEn : ERAS[state.currentEra].badge}`;
   document.getElementById('hudPowerSummary').textContent = `${arch.roleTag} · ⚔️${stats.atk} 🛡️${stats.def} 🧠${stats.int} · 🏴${stats.controlled}/12`;
 
   document.getElementById('hudCleanCash').textContent = `$${p.cleanCash}`;
@@ -2000,7 +2028,7 @@ function renderAll() {
 
   // Bottom Dock
   const curDist = getDistrict(p.districtId);
-  document.getElementById('dockDistrictName').textContent = curDist.name;
+  document.getElementById('dockDistrictName').textContent = dName(curDist);
   document.getElementById('dockBtnTurf').disabled = locked || state.apLeft <= 0 || state.districtControl[p.districtId] === p.id;
   document.getElementById('dockBtnHijack').disabled = locked || state.apLeft <= 0 || rivalsHere.length === 0;
   document.getElementById('dockBtnRumor').disabled = locked || state.rumorTriggeredThisRound;
@@ -2009,13 +2037,13 @@ function renderAll() {
     document.getElementById('tickerHeadline').textContent = `${state.currentHeadline.title} — ${state.currentHeadline.desc}`;
     document.getElementById('headlineTitle').textContent = state.currentHeadline.title;
     document.getElementById('headlineDesc').textContent = state.currentHeadline.desc;
-    document.getElementById('newsDateDisplay').textContent = `${formatCalendarDate(state.round, state.maxRounds)} · CHU KỲ: ${state.marketRegime.name.toUpperCase()}`;
+    document.getElementById('newsDateDisplay').textContent = `${formatCalendarDate(state.round, state.maxRounds)} · ${T('CHU KỲ', 'REGIME')}: ${(isEn() ? state.marketRegime.nameEn : state.marketRegime.name).toUpperCase()}`;
   }
 
-  document.getElementById('macroRegime').textContent = state.marketRegime.name;
+  document.getElementById('macroRegime').textContent = isEn() ? state.marketRegime.nameEn : state.marketRegime.name;
   document.getElementById('macroFederal').textContent = `${'★'.repeat(state.federalLevel)}${'☆'.repeat(5 - state.federalLevel)} (${state.federalLevel}/5)`;
   document.getElementById('macroBankFee').textContent = `${Math.round(getWallBankFeeRate(p) * 100)}%`;
-  document.getElementById('macroPatrol').textContent = state.patrolDistricts.map((id) => getDistrict(id).name).join(', ') || 'Không có';
+  document.getElementById('macroPatrol').textContent = state.patrolDistricts.map((id) => dName(getDistrict(id))).join(', ') || T('Không có', 'None');
 
   renderPolitics(p, locked);
   renderContractHUD(p, locked);
@@ -2068,14 +2096,14 @@ function renderPolitics(p, locked) {
   const elCostLbl = document.getElementById('polElectionCost');
   if (elBtn && elTitle && elCostLbl) {
     if (p.electionStage >= 3) {
-      elTitle.textContent = '👑 Đã Dựng Thị Trưởng!';
-      elCostLbl.textContent = 'Hoàn thành 3/3';
+      elTitle.textContent = T('👑 Đã Dựng Thị Trưởng!', '👑 Puppet Mayor Installed!');
+      elCostLbl.textContent = T('Hoàn thành 3/3', 'Completed 3/3');
       elBtn.disabled = true;
     } else {
       const nextSt = ELECTION_STAGES[p.electionStage];
       const cost = getPoliticsCost(p, nextSt.baseCost);
-      elTitle.textContent = `🗳️ ${nextSt.name}`;
-      elCostLbl.textContent = `1 AP · $${cost} (Thắng sớm khi đủ 3/3)`;
+      elTitle.textContent = `🗳️ ${isEn() ? nextSt.nameEn : nextSt.name}`;
+      elCostLbl.textContent = `1 AP · $${cost} (${T('Thắng sớm khi đủ 3/3', 'Instant Win at 3/3')})`;
       elBtn.disabled = locked || state.apLeft <= 0 || p.dirtyCash < cost;
     }
   }
@@ -2101,15 +2129,15 @@ function renderMarket(p, locked) {
   document.getElementById('matrixMarketView').classList.toggle('hidden', state.marketViewMode !== 'matrix');
 
   if (state.marketViewMode === 'matrix') {
-    document.getElementById('marketDistrictName').textContent = 'SOI GIÁ 8 MẶT HÀNG · 12 QUẬN';
-    document.getElementById('marketDistrictPerk').textContent = 'Bấm tên quận để soi chi tiết, hoặc bấm "Đi" để lái xe sang ngay.';
+    document.getElementById('marketDistrictName').textContent = T('SOI GIÁ 8 MẶT HÀNG · 12 QUẬN', '8 GOODS · 12-DISTRICT MATRIX');
+    document.getElementById('marketDistrictPerk').textContent = T('Bấm tên quận để soi chi tiết, hoặc bấm "Đi" để lái xe sang ngay.', 'Click any district to scout, or click "Go" to travel there.');
     renderPriceMatrix(p, locked);
     return;
   }
 
-  const turfOwner = state.districtControl[viewDistrictId] !== undefined ? state.players[state.districtControl[viewDistrictId]].name : 'Chưa có chủ';
-  document.getElementById('marketDistrictName').textContent = `${dist.name} (${dist.en})${isPatrolled ? ' 🚓' : ''}${isRemote ? ' [ĐANG SOI]' : ''}`;
-  document.getElementById('marketDistrictPerk').textContent = `${dist.perk} · 🏴 Kiểm soát: ${turfOwner}`;
+  const turfOwner = state.districtControl[viewDistrictId] !== undefined ? state.players[state.districtControl[viewDistrictId]].name : T('Chưa có chủ', 'Unclaimed');
+  document.getElementById('marketDistrictName').textContent = `${dName(dist)}${isPatrolled ? ' 🚓' : ''}${isRemote ? T(' [ĐANG SOI]', ' [SCOUTING]') : ''}`;
+  document.getElementById('marketDistrictPerk').textContent = `${dPerk(dist)} · 🏴 ${T('Kiểm soát', 'Control')}: ${turfOwner}`;
 
   const inspectBanner = document.getElementById('inspectBanner');
   if (isRemote) {
@@ -2157,16 +2185,16 @@ function renderMarket(p, locked) {
 
     const tr = document.createElement('tr');
     tr.innerHTML = `
-      <td><div class="good-name"><span class="good-dot" style="background:${g.color}"></span><div><div>${g.short}</div><span class="heat-tag ${g.heat === 0 ? 'safe' : ''}">${g.heat === 0 ? '0H' : '+' + g.heat + 'H'}</span></div></div></td>
+      <td><div class="good-name"><span class="good-dot" style="background:${g.color}"></span><div><div>${gShort(g)}</div><span class="heat-tag ${g.heat === 0 ? 'safe' : ''}">${g.heat === 0 ? '0H' : '+' + g.heat + 'H'}</span></div></div></td>
       <td class="price-cell">${ep.buy}/${ep.sell}${deltaHtml}</td>
       <td><span class="stock-pill ${stock === 0 ? 'out' : stock <= 2 ? 'low' : ''}">${stock}</span></td>
-      <td><span class="qty-badge">${owned}</span>${costNoteHtml}${buyLocked ? '<span class="avg-cost-note">🔒Bán</span>' : sellLocked ? '<span class="avg-cost-note">🔒Mua</span>' : ''}</td>
+      <td><span class="qty-badge">${owned}</span>${costNoteHtml}${buyLocked ? `<span class="avg-cost-note">🔒${T('Bán', 'Sold')}</span>` : sellLocked ? `<span class="avg-cost-note">🔒${T('Mua', 'Bought')}</span>` : ''}</td>
       <td class="right"><div class="qty-order-box">
         <div class="qty-stepper"><button data-step="-1" data-good="${g.id}" ${locked ? 'disabled' : ''}>−</button><input type="number" class="qty-input" min="1" max="24" value="${qty}" data-good="${g.id}" ${locked ? 'disabled' : ''} /><button data-step="1" data-good="${g.id}" ${locked ? 'disabled' : ''}>+</button></div>
-        <button class="btn-mini buy" data-act="buyQty" data-good="${g.id}" ${canBuyCustom ? '' : 'disabled'}>M $${buyQuote.total}</button>
-        <button class="btn-mini sell" data-act="sellQty" data-good="${g.id}" ${canSellCustom ? '' : 'disabled'}>B $${sellQuote.total}</button>
+        <button class="btn-mini buy" data-act="buyQty" data-good="${g.id}" ${canBuyCustom ? '' : 'disabled'}>${T('M', 'B')} $${buyQuote.total}</button>
+        <button class="btn-mini sell" data-act="sellQty" data-good="${g.id}" ${canSellCustom ? '' : 'disabled'}>${T('B', 'S')} $${sellQuote.total}</button>
         <button class="btn-mini buy" data-act="buyMax" data-good="${g.id}" ${canTradeHere && !buyLocked && maxBuy > 0 ? '' : 'disabled'}>Max</button>
-        <button class="btn-mini sell" data-act="sellAll" data-good="${g.id}" ${canSellCustom ? '' : 'disabled'}>Hết</button>
+        <button class="btn-mini sell" data-act="sellAll" data-good="${g.id}" ${canSellCustom ? '' : 'disabled'}>${T('Hết', 'All')}</button>
       </div></td>`;
     tbody.appendChild(tr);
   });
@@ -2183,7 +2211,7 @@ function renderMarket(p, locked) {
 }
 
 function renderPriceMatrix(p, locked) {
-  document.getElementById('matrixHeadRow').innerHTML = '<th>Quận</th>' + GOODS.map((g) => `<th>${g.short}</th>`).join('') + '<th class="right">Đi</th>';
+  document.getElementById('matrixHeadRow').innerHTML = `<th>${T('Quận', 'District')}</th>` + GOODS.map((g) => `<th>${gShort(g)}</th>`).join('') + `<th class="right">${T('Đi', 'Go')}</th>`;
   const tbody = document.getElementById('matrixBody'); tbody.innerHTML = '';
   const minMax = {};
   GOODS.forEach((g) => { const vals = DISTRICTS.map((d) => state.prices[d.id][g.id]); minMax[g.id] = { min: Math.min(...vals), max: Math.max(...vals) }; });
@@ -2196,10 +2224,10 @@ function renderPriceMatrix(p, locked) {
       const cls = price === minMax[g.id].min ? 'matrix-cell-buy' : price === minMax[g.id].max ? 'matrix-cell-sell' : '';
       return `<td class="${cls}">$${price}<span class="matrix-stock">(${stock})</span></td>`;
     }).join('');
-    const actionHtml = isHere ? `<span class="muted">Đây</span>` : `<button class="btn-mini buy" data-move="${d.id}" ${locked || state.apLeft <= 0 || p.dirtyCash < taxiCost ? 'disabled' : ''}>${taxiCost > 0 ? '$20' : 'Đi'}</button>`;
+    const actionHtml = isHere ? `<span class="muted">${T('Đây', 'Here')}</span>` : `<button class="btn-mini buy" data-move="${d.id}" ${locked || state.apLeft <= 0 || p.dirtyCash < taxiCost ? 'disabled' : ''}>${taxiCost > 0 ? '$20' : T('Đi', 'Go')}</button>`;
     const tr = document.createElement('tr');
     if (isHere) tr.className = 'matrix-row-here';
-    tr.innerHTML = `<td><span style="cursor:pointer;text-decoration:underline" data-inspect="${d.id}">${d.name}</span>${state.drugstoreOwners[d.id] === p.id ? ' <span style="color:#7ae5a8">✚</span>' : ''}${state.patrolDistricts.includes(d.id) ? '🚓' : ''}${state.districtControl[d.id] === p.id ? '🏴' : ''}</td>${cellsHtml}<td class="right">${actionHtml}</td>`;
+    tr.innerHTML = `<td><span style="cursor:pointer;text-decoration:underline" data-inspect="${d.id}">${dName(d)}</span>${state.drugstoreOwners[d.id] === p.id ? ' <span style="color:#7ae5a8">✚</span>' : ''}${state.patrolDistricts.includes(d.id) ? '🚓' : ''}${state.districtControl[d.id] === p.id ? '🏴' : ''}</td>${cellsHtml}<td class="right">${actionHtml}</td>`;
     tbody.appendChild(tr);
   });
   tbody.querySelectorAll('[data-inspect]').forEach((el) => el.addEventListener('click', () => { state.inspectedDistrictId = el.dataset.inspect === p.districtId ? null : el.dataset.inspect; state.marketViewMode = 'district'; renderAll(); }));
@@ -2254,10 +2282,10 @@ function renderOffice(p, locked) {
     const tyTarget = getTycoonTargetClean(state.maxRounds);
     const corridor = isInConnectedCorridor(p.id, p.districtId);
     vicBox.innerHTML = `
-      <div class="vic-row"><span>💰 Trùm Kinh Tế:</span><strong>$${p.cleanCash} / $${tyTarget} Sạch</strong></div>
-      <div class="vic-row"><span>🏴 Bá Chủ (9/12 quận · 3th):</span><strong>${stats.controlled}/9 quận (Chuỗi ${p.dominationStreak}/3)</strong></div>
-      <div class="vic-row"><span>🏛️ Bóng Ma Nghị Trường:</span><strong>${p.electionStage}/3 bước Bầu cử</strong></div>
-      ${corridor ? `<div class="vic-row" style="color:#7ae5a8"><span>🛡️ Hành Lang An Toàn:</span><strong>Đang kích hoạt (+2 Thủ, -1 Heat)</strong></div>` : ''}
+      <div class="vic-row"><span>${T('💰 Trùm Kinh Tế:', '💰 Tycoon Victory:')}</span><strong>$${p.cleanCash} / $${tyTarget} ${T('Sạch', 'Clean')}</strong></div>
+      <div class="vic-row"><span>${T('🏴 Bá Chủ (9/12 quận · 3th):', '🏴 Hegemony (9/12 · 3mo):')}</span><strong>${stats.controlled}/9 (${T('Chuỗi', 'Streak')} ${p.dominationStreak}/3)</strong></div>
+      <div class="vic-row"><span>${T('🏛️ Bóng Ma Nghị Trường:', '🏛️ Puppet Mayor:')}</span><strong>${p.electionStage}/3 ${T('bước', 'stages')}</strong></div>
+      ${corridor ? `<div class="vic-row" style="color:#7ae5a8"><span>${T('🛡️ Hành Lang An Toàn:', '🛡️ Safe Corridor:')}</span><strong>${T('Đang kích hoạt (+2 Thủ, -1 Heat)', 'Active (+2 DEF, -1 Heat)')}</strong></div>` : ''}
     `;
   }
 
@@ -2268,15 +2296,15 @@ function renderOffice(p, locked) {
     const curFac = state.districtFacilities[p.districtId];
     facBox.innerHTML = '';
     if (!ownsTurf) {
-      facBox.innerHTML = `<div class="muted" style="font-size:0.75rem;grid-column:1/-1">Hãy chiếm quyền kiểm soát (🏴) ${getDistrict(p.districtId).name} để xây Cơ Sở Địa Bàn 3 nhánh.</div>`;
+      facBox.innerHTML = `<div class="muted" style="font-size:0.75rem;grid-column:1/-1">${T(`Hãy chiếm quyền kiểm soát (🏴) ${dName(getDistrict(p.districtId))} để xây Cơ Sở Địa Bàn 3 nhánh.`, `Claim turf control (🏴) of ${dName(getDistrict(p.districtId))} to build 3-branch Turf Facilities.`)}</div>`;
     } else {
       Object.values(FACILITIES).forEach((f) => {
         const isBuilt = curFac && curFac.ownerId === p.id && curFac.type === f.id;
         const btn = document.createElement('button');
         btn.className = `action-btn ${isBuilt ? 'built-fac' : ''}`;
         btn.disabled = locked || isBuilt || state.apLeft <= 0 || p.dirtyCash < f.cost;
-        btn.innerHTML = `<span class="a-icon">${f.icon}</span><span class="a-title">${f.name}</span><span class="a-cost">${isBuilt ? '✔ Đã xây' : `1 AP · $${f.cost}`}</span>`;
-        btn.title = f.desc;
+        btn.innerHTML = `<span class="a-icon">${f.icon}</span><span class="a-title">${isEn() ? f.nameEn : f.name}</span><span class="a-cost">${isBuilt ? T('✔ Đã xây', '✔ Built') : `1 AP · $${f.cost}`}</span>`;
+        btn.title = isEn() ? f.descEn : f.desc;
         btn.addEventListener('click', () => actionBuildFacility(f.id));
         facBox.appendChild(btn);
       });
@@ -2288,10 +2316,10 @@ function renderOffice(p, locked) {
   if (routeList) {
     const myRoutes = state.smugglingRoutes.filter((r) => r.ownerId === p.id);
     routeList.innerHTML = myRoutes.length === 0
-      ? `<div class="muted" style="font-size:0.74rem;margin-bottom:6px">Chưa có tuyến ngầm nào (Tối đa ${MAX_ROUTES_PER_PLAYER} tuyến · $${SMUGGLING_ROUTE_COST} + ${ROUTE_ESCORTS} đàn em).</div>`
+      ? `<div class="muted" style="font-size:0.74rem;margin-bottom:6px">${T(`Chưa có tuyến ngầm nào (Tối đa ${MAX_ROUTES_PER_PLAYER} tuyến · $${SMUGGLING_ROUTE_COST} + ${ROUTE_ESCORTS} đàn em).`, `No active routes (Max ${MAX_ROUTES_PER_PLAYER} · $${SMUGGLING_ROUTE_COST} + ${ROUTE_ESCORTS} soldiers).`)}</div>`
       : myRoutes.map((r) => {
           const g = GOODS.find((x) => x.id === r.goodId);
-          return `<div class="route-item"><span>🚚 <strong>${getDistrict(r.fromId).name} → ${getDistrict(r.toId).name}</strong> (${g.short})</span><button class="btn-mini betray" data-del-route="${r.id}" ${locked ? 'disabled' : ''}>Hủy</button></div>`;
+          return `<div class="route-item"><span>🚚 <strong>${dName(getDistrict(r.fromId))} → ${dName(getDistrict(r.toId))}</strong> (${gShort(g)})</span><button class="btn-mini betray" data-del-route="${r.id}" ${locked ? 'disabled' : ''}>${T('Hủy', 'Stop')}</button></div>`;
         }).join('');
     routeList.querySelectorAll('[data-del-route]').forEach((b) => b.addEventListener('click', () => actionRemoveSmugglingRoute(b.dataset.delRoute)));
     const btnAddRt = document.getElementById('btnCreateRoute');
@@ -2529,16 +2557,38 @@ function initUI() {
   document.getElementById('btnClaimContract').addEventListener('click', actionClaimContract);
   document.getElementById('btnCancelPolitics').addEventListener('click', () => document.getElementById('politicsModal').classList.add('hidden'));
 
-  // Populate & bind Automated Smuggling Route creator selects
-  const selFrom = document.getElementById('routeFromSel');
-  const selTo = document.getElementById('routeToSel');
-  const selGood = document.getElementById('routeGoodSel');
-  if (selFrom && selTo && selGood) {
-    selFrom.innerHTML = DISTRICTS.map((d) => `<option value="${d.id}">${d.name}</option>`).join('');
-    selTo.innerHTML = DISTRICTS.map((d, i) => `<option value="${d.id}" ${i === 5 ? 'selected' : ''}>${d.name}</option>`).join('');
-    selGood.innerHTML = GOODS.map((g, i) => `<option value="${g.id}" ${i === 2 ? 'selected' : ''}>${g.short}</option>`).join('');
-    document.getElementById('btnCreateRoute').addEventListener('click', () => {
-      if (state) actionCreateSmugglingRoute(selFrom.value, selTo.value, selGood.value);
+  // Bind VI / EN live language toggle buttons
+  function populateRouteSelects() {
+    const sf = document.getElementById('routeFromSel');
+    const st = document.getElementById('routeToSel');
+    const sg = document.getElementById('routeGoodSel');
+    if (!sf || !st || !sg) return;
+    const prevF = sf.value || DISTRICTS[0].id;
+    const prevT = st.value || DISTRICTS[5].id;
+    const prevG = sg.value || GOODS[2].id;
+    sf.innerHTML = DISTRICTS.map((d) => `<option value="${d.id}" ${d.id === prevF ? 'selected' : ''}>${dName(d)}</option>`).join('');
+    st.innerHTML = DISTRICTS.map((d) => `<option value="${d.id}" ${d.id === prevT ? 'selected' : ''}>${dName(d)}</option>`).join('');
+    sg.innerHTML = GOODS.map((g) => `<option value="${g.id}" ${g.id === prevG ? 'selected' : ''}>${gShort(g)}</option>`).join('');
+  }
+
+  window.onLanguageChanged = () => {
+    populateRouteSelects();
+    renderDonPicker();
+    if (activeDrawer) document.getElementById('drawerTitle').textContent = getDrawerTitle(activeDrawer);
+    if (state) renderAll();
+  };
+
+  document.querySelectorAll('.lang-toggle-btn').forEach((btn) => {
+    btn.addEventListener('click', () => { if (window.I18N) window.I18N.toggleLang(); });
+  });
+  if (window.I18N) window.I18N.applyStaticTranslations();
+  populateRouteSelects();
+
+  const btnCreateRt = document.getElementById('btnCreateRoute');
+  if (btnCreateRt) {
+    btnCreateRt.addEventListener('click', () => {
+      const sf = document.getElementById('routeFromSel'), st = document.getElementById('routeToSel'), sg = document.getElementById('routeGoodSel');
+      if (state && sf && st && sg) actionCreateSmugglingRoute(sf.value, st.value, sg.value);
     });
   }
 
